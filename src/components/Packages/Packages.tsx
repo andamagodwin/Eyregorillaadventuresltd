@@ -45,7 +45,7 @@ const packagesData = [
     },
     {
         tier: "Mid-Range",
-        totalPrice: "$9,840",
+        totalPrice: "$7,040",
         destinations: "Entebbe → Kibale National Park → Queen Elizabeth National Park → Bwindi → Lake Mburo National Park",
         accommodations: [
             { location: "Entebbe", place: "2 Friends Beach Hotel / ViaVia Entebbe" },
@@ -55,8 +55,8 @@ const packagesData = [
             { location: "Lake Mburo", place: "Rwakobo Rock / Arcadia Cottages Mburo" }
         ],
         pricing: [
-            { item: "Mid-Range Accommodation (6 Nights)", cost: "$5,000" },
-            { item: "4x4 Safari Vehicle + Fuel", cost: "$1750" },
+            { item: "Mid-Range Accommodation (6 Nights)", cost: "$2,400" },
+            { item: "4x4 Safari Vehicle + Fuel", cost: "$1,550" },
             { item: "Gorilla Permit", cost: "$800" },
             { item: "Chimpanzee Permit", cost: "$300" },
             { item: "Park Entrance Fees", cost: "$300" },

@@ -3,72 +3,85 @@ const teamMembers = [
         initials: 'AE',
         name: 'Ahebwa Evans',
         role: 'Managing Director',
+        bio: "Leads Eyre Gorilla Adventures, setting the standard for every trip and making sure each safari is planned and delivered with care.",
         photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1787423074/WhatsApp_Image_2026-08-22_at_20.31.18_opox3y.jpg',
     },
     {
         initials: 'NT',
         name: 'Namanya Travis',
         role: 'Lawyer',
+        bio: "Oversees contracts, licensing and legal compliance, keeping every booking and partnership on solid ground.",
         photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1787577883/WhatsApp_Image_2026-08-24_at_16.24.01_thiubw.jpg',
     },
     {
         initials: 'MB',
         name: 'Matej Benko',
-        role: 'Booking Agent',
+        role: 'Photographer',
+        bio: "Captures the wildlife, landscapes and moments that make each safari special, from gorilla encounters to golden-hour game drives.",
+        handle: 'eye_angle_lens',
         photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1787578097/WhatsApp_Image_2026-08-24_at_16.25.31_p2hydo.jpg',
     },
     {
         initials: 'BD',
         name: 'Betty Davis',
         role: 'Operations',
+        bio: "Coordinates vehicles, guides and lodge bookings behind the scenes so each day of your itinerary runs on time.",
         photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1787578690/WhatsApp_Image_2026-08-24_at_16.36.37_xrxhvm.jpg',
     },
     {
         initials: 'OE',
         name: 'Owomuhangi Elina',
         role: 'Guest Relations',
+        bio: "Your first point of contact, answering questions and helping you shape a safari that fits your interests and budget.",
         photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1787581334/WhatsApp_Image_2026-08-24_at_17.19.34_x8cfsc.jpg',
     },
     {
         initials: 'AD',
         name: 'Abeho Danis',
         role: 'Guest Relations',
+        bio: "Stays in touch before, during and after your trip, making sure every request and detail is taken care of.",
         photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1787578602/WhatsApp_Image_2026-08-24_at_16.35.49_rzeqtp.jpg',
     },
     {
         initials: 'NS',
         name: 'Nayebare Stacie',
         role: 'Guest Relations',
+        bio: "Looks after guests from arrival to departure, handling special requests and following up once you are home.",
         photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1787579448/WhatsApp_Image_2026-08-24_at_16.40.27_w3by1h.jpg',
     },
     {
         initials: 'AA',
         name: 'Alfred Abasa',
         role: 'Driver-Guide',
+        bio: "Drives you safely across Uganda's parks while sharing knowledge of the wildlife, landscapes and local culture.",
         photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1787578312/WhatsApp_Image_2026-08-24_at_16.31.27_vmheci.jpg',
     },
     {
         initials: 'NO',
         name: 'Nasasira Orick',
         role: 'Driver-Guide',
+        bio: "Pairs careful driving with a sharp eye for game, helping you spot animals and get the most from every game drive.",
         photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1787580482/WhatsApp_Image_2026-08-24_at_17.05.37_2_wcbpvz.jpg',
     },
     {
         initials: 'NJ',
         name: 'Ngabirano Jasper',
         role: 'Driver-Guide',
+        bio: "Handles the long journeys between parks and doubles as your guide, explaining what you see at every stop.",
         photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1787581129/WhatsApp_Image_2026-08-24_at_17.07.30_qdke7f.jpg',
     },
     {
         initials: 'HA',
         name: 'Habasa Anthony',
         role: 'Driver',
+        bio: "Gets you to every destination and airport transfer safely and comfortably, with a well-kept vehicle ready each morning.",
         photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1787581952/WhatsApp_Image_2026-08-24_at_17.31.23_ipfyti.jpg',
     },
     {
         initials: 'AK',
         name: 'Akankwasa Kevin',
         role: 'Field Guide',
+        bio: "Accompanies you on walks, treks and activities in the parks, explaining the wildlife, plants and habitats you encounter.",
         photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1787580146/WhatsApp_Image_2026-08-24_at_17.01.38_zu7kwv.jpg',
     },
 ];
@@ -112,6 +125,19 @@ const Team = () => {
                             <p className="text-sm text-gray-500 mt-1">
                                 {member.role}
                             </p>
+                            <p className="text-sm text-gray-600 mt-3 leading-relaxed">
+                                {member.bio}
+                            </p>
+                            {member.handle && (
+                                <a
+                                    href={`https://www.instagram.com/${member.handle}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-block text-sm font-semibold text-orange-500 hover:text-orange-600 mt-3"
+                                >
+                                    @{member.handle}
+                                </a>
+                            )}
                         </div>
                     ))}
                 </div>
