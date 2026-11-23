@@ -54,12 +54,19 @@ const Header = () => {
         { name: 'Destinations', href: '#destinations' },
         { name: 'Services', href: '#services' },
         { name: 'Gallery', href: '#gallery' },
+        { name: 'Donate', href: '/donate' },
         { name: 'Contact', href: '#contact' }
     ];
 
     const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
         e.preventDefault();
         setIsMobileMenuOpen(false);
+
+        // Page routes (e.g. /donate) navigate directly instead of scrolling to a section
+        if (href.startsWith('/')) {
+            navigate(href);
+            return;
+        }
 
         // Check if we're on the home page
         if (location.pathname !== '/') {
@@ -182,7 +189,7 @@ const Header = () => {
                     </a>
 
                     {/* Desktop Navigation */}
-                    <div className="hidden md:flex items-center gap-8">
+                    <div className="hidden lg:flex items-center gap-6 xl:gap-8">
                         {navLinks.map((link) => (
                             <a
                                 key={link.name}
@@ -208,7 +215,7 @@ const Header = () => {
                     {/* Mobile Menu Button */}
                     <button
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                        className="md:hidden p-2 rounded-lg hover:bg-gray-100/10 transition-colors duration-300"
+                        className="lg:hidden p-2 rounded-lg hover:bg-gray-100/10 transition-colors duration-300"
                         aria-label="Toggle menu"
                     >
                         <svg
@@ -239,7 +246,7 @@ const Header = () => {
 
                 {/* Mobile Menu */}
                 <div
-                    className={`md:hidden overflow-hidden transition-all duration-300 ${isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                    className={`lg:hidden overflow-hidden transition-all duration-300 ${isMobileMenuOpen ? 'max-h-[32rem] opacity-100' : 'max-h-0 opacity-0'
                         }`}
                 >
                     <div className="py-4 space-y-3 bg-white/95 backdrop-blur-md rounded-lg mt-2 px-4 shadow-lg">

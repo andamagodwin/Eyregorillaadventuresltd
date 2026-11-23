@@ -24,7 +24,7 @@ const Mission = () => {
         <section
             id="mission"
             className="relative text-white py-20 md:py-24 px-6 md:px-12 lg:px-20 z-10 bg-[#0f0f0f] bg-cover bg-center"
-            style={{ backgroundImage: "linear-gradient(to bottom, rgba(15,15,15,0.55), rgba(15,15,15,0.65)), url('https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1779293879/eyre_gorilla/images/culture15.jpg')" }}
+            style={{ backgroundImage: "linear-gradient(to bottom, rgba(15,15,15,0.55), rgba(15,15,15,0.75)), url('https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1793470179/WhatsApp_Image_2026-10-29_at_20.08.15_3_tugx7o.jpg')" }}
         >
             <div className="max-w-4xl mx-auto text-center">
                 <span className="text-orange-400 font-bold text-sm md:text-base uppercase inline-block font-['Campuni']">
@@ -55,7 +55,7 @@ const Mission = () => {
                         <h3 className="text-lg font-bold mt-4 font-['Campuni']">
                             {pillar.title}
                         </h3>
-                        <p className="text-sm text-zinc-400 mt-2 leading-relaxed">
+                        <p className="text-sm text-zinc-300 mt-2 leading-relaxed">
                             {pillar.description}
                         </p>
                     </div>

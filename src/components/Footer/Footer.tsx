@@ -1,4 +1,4 @@
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 
 const Footer = () => {
     const currentYear = new Date().getFullYear();
@@ -118,6 +118,11 @@ const Footer = () => {
                                 <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')} className="text-sm text-gray-400 hover:text-white transition-colors">
                                     Contact
                                 </a>
+                            </li>
+                            <li>
+                                <Link to="/donate" className="text-sm text-gray-400 hover:text-white transition-colors">
+                                    Donate
+                                </Link>
                             </li>
                         </ul>
                     </div>

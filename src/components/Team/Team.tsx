@@ -22,6 +22,14 @@ const teamMembers = [
         photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1787578097/WhatsApp_Image_2026-08-24_at_16.25.31_p2hydo.jpg',
     },
     {
+        initials: 'LB',
+        name: 'Liam Botha',
+        role: 'Wildlife Photographer',
+        bio: "Photographs Uganda's wildlife in its natural setting, capturing the animals and landscapes you will meet on safari.",
+        handle: 'liambotha_wildlife',
+        photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto,c_thumb,g_face,w_300,h_300,z_0.6/v1793562327/WhatsApp_Image_2026-10-29_at_20.04.44_1_baxc8p.jpg',
+    },
+    {
         initials: 'BD',
         name: 'Betty Davis',
         role: 'Operations',
@@ -45,8 +53,8 @@ const teamMembers = [
     {
         initials: 'NS',
         name: 'Nayebare Stacie',
-        role: 'Guest Relations',
-        bio: "Looks after guests from arrival to departure, handling special requests and following up once you are home.",
+        role: 'Company Doctor',
+        bio: "Looks after the health and wellbeing of our guests and team, and gives medical advice to help you stay healthy before and during your safari.",
         photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1787579448/WhatsApp_Image_2026-08-24_at_16.40.27_w3by1h.jpg',
     },
     {
@@ -83,6 +91,14 @@ const teamMembers = [
         role: 'Field Guide',
         bio: "Accompanies you on walks, treks and activities in the parks, explaining the wildlife, plants and habitats you encounter.",
         photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1787580146/WhatsApp_Image_2026-08-24_at_17.01.38_zu7kwv.jpg',
+    },
+    {
+        initials: 'AP',
+        name: 'Agaba Paul',
+        role: 'Safari Guide',
+        bio: "Guides you through Uganda's parks and forests, pointing out wildlife and sharing the stories behind each place you visit.",
+        handle: 'paul_theguide',
+        photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto,c_thumb,g_face,w_300,h_300,z_0.6/v1793562326/WhatsApp_Image_2026-10-29_at_20.05.10_lp1zer.jpg',
     },
 ];
 

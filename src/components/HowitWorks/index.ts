@@ -1,1 +1,1 @@
-export { default } from './howitworks';
+export { default } from './HowItWorks';

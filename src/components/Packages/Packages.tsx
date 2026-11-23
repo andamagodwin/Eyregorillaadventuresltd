@@ -1,7 +1,10 @@
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Calendar03Icon, UserIcon, UserGroupIcon } from '@hugeicons/core-free-icons';
+
 const packagesData = [
     {
         tier: "Luxury Range",
-        totalPrice: "$12,930",
+        totalPrice: "$9,920",
         destinations: "Entebbe → Kibale National Park → Queen Elizabeth National Park → Bwindi → Lake Mburo National Park",
         accommodations: [
             { location: "Entebbe", place: "No.5 Boutique Hotel / Protea Hotel Entebbe" },
@@ -11,15 +14,15 @@ const packagesData = [
             { location: "Lake Mburo", place: "Mihingo Lodge" }
         ],
         pricing: [
-            { item: "Luxury Accommodation (6 Nights)", cost: "$7,740" },
-            { item: "4x4 Safari Vehicle + Fuel", cost: "$2,100" },
+            { item: "Luxury Accommodation (6 Nights)", cost: "$5,900" },
+            { item: "4x4 Safari Vehicle + Fuel", cost: "$1,700" },
             { item: "Gorilla Permit", cost: "$800" },
-            { item: "Chimpanzee Permit", cost: "$300" },
-            { item: "Park Entrance Fees", cost: "$300" },
+            { item: "Chimpanzee Permit", cost: "$250" },
+            { item: "Park Entrance Fees", cost: "$200" },
             { item: "Boat Cruise (Kazinga Channel)", cost: "$40" },
-            { item: "Professional Guide (7 Days)", cost: "$1050" },
-            { item: "Community walk", cost: "$300" },
-            { item: "Pangoline", cost: "$100" },
+            { item: "Professional Guide (7 Days)", cost: "$700" },
+            { item: "Community walk", cost: "$100" },
+            { item: "Pangolin", cost: "$30" },
             { item: "Meals & Drinking Water", cost: "$200" }
         ],
         highlights: [
@@ -45,7 +48,7 @@ const packagesData = [
     },
     {
         tier: "Mid-Range",
-        totalPrice: "$7,040",
+        totalPrice: "$5,820",
         destinations: "Entebbe → Kibale National Park → Queen Elizabeth National Park → Bwindi → Lake Mburo National Park",
         accommodations: [
             { location: "Entebbe", place: "2 Friends Beach Hotel / ViaVia Entebbe" },
@@ -55,15 +58,15 @@ const packagesData = [
             { location: "Lake Mburo", place: "Rwakobo Rock / Arcadia Cottages Mburo" }
         ],
         pricing: [
-            { item: "Mid-Range Accommodation (6 Nights)", cost: "$2,400" },
-            { item: "4x4 Safari Vehicle + Fuel", cost: "$1,550" },
+            { item: "Mid-Range Accommodation (6 Nights)", cost: "$1,800" },
+            { item: "4x4 Safari Vehicle + Fuel", cost: "$1,700" },
             { item: "Gorilla Permit", cost: "$800" },
-            { item: "Chimpanzee Permit", cost: "$300" },
-            { item: "Park Entrance Fees", cost: "$300" },
+            { item: "Chimpanzee Permit", cost: "$250" },
+            { item: "Park Entrance Fees", cost: "$200" },
             { item: "Boat Cruise (Kazinga Channel)", cost: "$40" },
-            { item: "Community Walk", cost: "$300" },
-            { item: "Professional Guide (7 Days)", cost: "$1,050" },
-            { item: "Pangoline", cost: "$100" },
+            { item: "Community Walk", cost: "$100" },
+            { item: "Professional Guide (7 Days)", cost: "$700" },
+            { item: "Pangolin", cost: "$30" },
             { item: "Meals & Drinking Water", cost: "$200" }
         ],
         highlights: [
@@ -90,7 +93,7 @@ const packagesData = [
     },
     {
         tier: "Budget Range",
-        totalPrice: "$5,940",
+        totalPrice: "$4,920",
         destinations: "Entebbe → Kibale National Park → Queen Elizabeth National Park → Bwindi → Lake Mburo National Park",
         accommodations: [
             { location: "Entebbe", place: "Secrets Guest House / Airport Link Guest House / Airport Guest House" },
@@ -100,15 +103,15 @@ const packagesData = [
             { location: "Lake Mburo", place: "Mburo Eagles Nest / Leopard Rest Camp" }
         ],
         pricing: [
-            { item: "Budget Accommodation (6 Nights)", cost: "$1,450" },
-            { item: "4x4 Safari Vehicle + Fuel", cost: "$1400" },
+            { item: "Budget Accommodation (6 Nights)", cost: "$900" },
+            { item: "4x4 Safari Vehicle + Fuel", cost: "$1,700" },
             { item: "Gorilla Permit", cost: "$800" },
-            { item: "Chimpanzee Permit", cost: "$300" },
-            { item: "Park Entrance Fees", cost: "$300" },
+            { item: "Chimpanzee Permit", cost: "$250" },
+            { item: "Park Entrance Fees", cost: "$200" },
             { item: "Boat Cruise (Kazinga Channel)", cost: "$40" },
-            {item: "Community Walk", cost: "$300" },
-            { item: "Pangoline", cost: "$100" },
-            { item: "Professional Guide", cost: "$1,050" },
+            { item: "Community Walk", cost: "$100" },
+            { item: "Pangolin", cost: "$30" },
+            { item: "Professional Guide", cost: "$700" },
             { item: "Meals & Drinking Water", cost: "$200" }
         ],
         highlights: [
@@ -162,6 +165,50 @@ const Packages = () => {
                     <p className="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">
                         Pick the style that suits you, from full luxury to good-value budget trips across Uganda.
                     </p>
+
+                    {/* How the package prices work */}
+                    <div className="mt-10 max-w-5xl mx-auto grid lg:grid-cols-3 gap-4 text-left">
+                        <div className="flex items-start gap-4 rounded-2xl bg-white border border-gray-200 p-5">
+                            <span className="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
+                                <HugeiconsIcon icon={Calendar03Icon} size={22} />
+                            </span>
+                            <div>
+                                <h3 className="font-bold text-gray-900">7-day safari</h3>
+                                <p className="text-sm text-gray-600 mt-1 leading-relaxed">
+                                    Every package is a 7-day, 6-night trip covering the five destinations shown on each card.
+                                </p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-4 rounded-2xl bg-white border border-gray-200 p-5">
+                            <span className="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
+                                <HugeiconsIcon icon={UserIcon} size={22} />
+                            </span>
+                            <div>
+                                <h3 className="font-bold text-gray-900">Priced for one traveller</h3>
+                                <p className="text-sm text-gray-600 mt-1 leading-relaxed">
+                                    All prices are per person in US dollars, based on one person travelling.
+                                </p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-4 rounded-2xl bg-white border border-gray-200 p-5">
+                            <span className="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
+                                <HugeiconsIcon icon={UserGroupIcon} size={22} />
+                            </span>
+                            <div>
+                                <h3 className="font-bold text-gray-900">Travelling as a group?</h3>
+                                <p className="text-sm text-gray-600 mt-1 leading-relaxed">
+                                    The price per person depends on your group size, as the vehicle and guide are shared.
+                                </p>
+                                <button
+                                    type="button"
+                                    onClick={handleContactClick}
+                                    className="mt-2 text-sm font-semibold text-orange-600 hover:text-orange-700 transition-colors"
+                                >
+                                    Get a group quote &rarr;
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 {/* Package Cards */}

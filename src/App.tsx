@@ -1,4 +1,3 @@
-import './App.css'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
 import Header from './components/Header'
@@ -17,9 +16,11 @@ import Footer from './components/Footer'
 import ScrollToTopButton from './components/ScrollToTopButton'
 import WhatsAppButton from './components/WhatsAppButton'
 import Packages from './components/Packages'
+import PrivateTours from './components/PrivateTours'
 import BigFive from './components/BigFive'
+import UglyFive from './components/UglyFive'
 import Connect from './components/Connect'
-import FAQ from './components/FAQ/FAQ'
+import FAQ from './components/FAQ'
 import MapSection from './components/MapSection'
 import Destinations from './components/Destinations'
 import Stats from './components/Stats'
@@ -30,6 +31,7 @@ import Team from './components/Team'
 
 const ServiceDetail = lazy(() => import('./components/ServiceDetail'))
 const DestinationDetail = lazy(() => import('./components/DestinationDetail'))
+const Donate = lazy(() => import('./components/Donate'))
 
 const HomePage = () => (
   <>
@@ -48,6 +50,8 @@ const HomePage = () => (
     <MapSection />
     <Services />
     <BigFive />
+    <UglyFive />
+    <PrivateTours />
     <Packages />
     <MedicalAssurance />
     <Stats />
@@ -71,6 +75,11 @@ function App() {
         <Route path="/destinations/:destinationId" element={
           <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" /></div>}>
             <DestinationDetail />
+          </Suspense>
+        } />
+        <Route path="/donate" element={
+          <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" /></div>}>
+            <Donate />
           </Suspense>
         } />
       </Routes>
