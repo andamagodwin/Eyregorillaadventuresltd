@@ -100,6 +100,14 @@ const teamMembers = [
         handle: 'paul_theguide',
         photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto,c_thumb,g_face,w_300,h_300,z_0.6/v1793562326/WhatsApp_Image_2026-10-29_at_20.05.10_lp1zer.jpg',
     },
+    {
+        initials: 'MI',
+        name: 'Muhumuza Innocent',
+        role: 'Local Tour Guide',
+        bio: "A local tour guide who shares his knowledge of the area's birds, wildlife and culture with every guest.",
+        handle: 'mabambatrips',
+        photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1795464703/WhatsApp_Image_2026-11-23_at_21.16.28_kijafq.jpg',
+    },
 ];
 
 const Team = () => {
@@ -114,9 +122,25 @@ const Team = () => {
                     <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-4 leading-tight">
                         The People Behind Your Safari
                     </h2>
-                    <p className="text-lg text-gray-600 mt-4 max-w-2xl mx-auto leading-relaxed">
-                        Guides, drivers, and staff who make every trip run smoothly.
-                    </p>
+                    <div className="mt-6 max-w-3xl mx-auto space-y-4 text-lg text-gray-600 leading-relaxed">
+                        <p className="font-semibold text-gray-900">
+                            Behind every memorable journey is a passionate team committed to making it special.
+                        </p>
+                        <p>
+                            At Eyre Gorilla Adventures, our team brings together local knowledge,
+                            experience, dedication and a shared love for wildlife, nature and cultural discovery.
+                        </p>
+                        <p>
+                            From planning your safari to guiding you through Africa's incredible destinations,
+                            every member plays an important role in creating smooth, personal and unforgettable experiences.
+                        </p>
+                        <p>
+                            We are more than a team; we are the people who turn your travel dreams into lasting memories.
+                        </p>
+                        <p className="font-bold text-gray-900 uppercase tracking-wide font-['Campuni']">
+                            One Team. One Passion. Countless Adventures.
+                        </p>
+                    </div>
                 </div>
 
                 {/* Team Grid */}

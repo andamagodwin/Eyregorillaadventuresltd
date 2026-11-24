@@ -54,6 +54,7 @@ const Header = () => {
         { name: 'Destinations', href: '#destinations' },
         { name: 'Services', href: '#services' },
         { name: 'Gallery', href: '#gallery' },
+        { name: 'Price Estimator', href: '/estimate' },
         { name: 'Donate', href: '/donate' },
         { name: 'Contact', href: '#contact' }
     ];

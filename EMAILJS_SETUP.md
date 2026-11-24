@@ -27,6 +27,7 @@ From: {{from_name}}
 Email: {{from_email}}
 Phone: {{phone}}
 Tour Interest: {{tour_interest}}
+Number of Travellers: {{travelers}}
 
 Message:
 {{message}}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
     SchoolIcon,
@@ -78,10 +79,21 @@ const accountRows = (account: DonationAccount) =>
 const Donate = () => {
     const [copied, setCopied] = useState<string | null>(null);
     const [revealed, setRevealed] = useState(false);
+    const { hash } = useLocation();
 
     useEffect(() => {
+        // Deep links (e.g. from the homepage foundation section) land on the
+        // matching block; plain visits start at the top as before.
+        if (hash) {
+            const target = document.getElementById(hash.replace('#', ''));
+            if (target) {
+                const offsetPosition = target.getBoundingClientRect().top + window.pageYOffset - 80;
+                window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                return;
+            }
+        }
         window.scrollTo(0, 0);
-    }, []);
+    }, [hash]);
 
     const copyValue = async (key: string, value: string) => {
         try {

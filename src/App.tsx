@@ -2,8 +2,10 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import EstimateCTA from './components/EstimateCTA'
 import ManagingDirector from './components/ManagingDirector'
 import About from './components/About'
+import ChildrenFoundation from './components/ChildrenFoundation'
 import WhyUs from './components/WhyUs'
 import HowItWorks from './components/HowitWorks'
 import Gallery from './components/Gallery'
@@ -32,12 +34,15 @@ import Team from './components/Team'
 const ServiceDetail = lazy(() => import('./components/ServiceDetail'))
 const DestinationDetail = lazy(() => import('./components/DestinationDetail'))
 const Donate = lazy(() => import('./components/Donate'))
+const Estimate = lazy(() => import('./components/Estimate'))
 
 const HomePage = () => (
   <>
     <Hero />
+    <EstimateCTA />
     <ManagingDirector />
     <About />
+    <ChildrenFoundation />
     <Mission />
     <Destinations />
     <WhyUs />
@@ -80,6 +85,11 @@ function App() {
         <Route path="/donate" element={
           <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" /></div>}>
             <Donate />
+          </Suspense>
+        } />
+        <Route path="/estimate" element={
+          <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" /></div>}>
+            <Estimate />
           </Suspense>
         } />
       </Routes>

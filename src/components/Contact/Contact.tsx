@@ -7,6 +7,7 @@ const Contact = () => {
         email: '',
         phone: '',
         subject: '',
+        travelers: '',
         message: ''
     });
 
@@ -35,6 +36,7 @@ const Contact = () => {
                     from_email: formData.email,
                     phone: formData.phone,
                     tour_interest: formData.subject,
+                    travelers: formData.travelers,
                     message: formData.message,
                     to_email: 'info@eyregorillaadventuresltd.com',
                 },
@@ -50,6 +52,7 @@ const Contact = () => {
                 email: '',
                 phone: '',
                 subject: '',
+                travelers: '',
                 message: ''
             });
 
@@ -81,9 +84,27 @@ const Contact = () => {
                     <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-4 leading-tight">
                         Contact Us
                     </h2>
-                    <p className="text-lg text-gray-600 mt-4 max-w-2xl mx-auto leading-relaxed">
-                        Have questions about our safari tours? We're here to help plan your adventure.
-                    </p>
+                    <div className="mt-6 max-w-3xl mx-auto space-y-4 text-lg text-gray-600 leading-relaxed">
+                        <p className="font-semibold text-gray-900">
+                            Every great adventure begins with a conversation.
+                        </p>
+                        <p>
+                            Whether you're dreaming of meeting mountain gorillas in Bwindi,
+                            exploring Uganda's national parks, discovering local cultures or
+                            planning a tailor-made safari across East Africa, we're here to help.
+                        </p>
+                        <p>
+                            At Eyre Gorilla Adventures, we take time to understand your interests,
+                            answer your questions and create an experience that matches your expectations.
+                        </p>
+                        <p>
+                            Get in touch with our team today. We'd love to hear from you and help
+                            turn your travel dreams into unforgettable memories.
+                        </p>
+                        <p className="font-semibold text-gray-900">
+                            Your adventure starts with a simple conversation.
+                        </p>
+                    </div>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
@@ -231,6 +252,25 @@ const Contact = () => {
                                         <option value="custom-tour">Custom Tour</option>
                                         <option value="general-inquiry">General Inquiry</option>
                                     </select>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                {/* Number of Travellers */}
+                                <div>
+                                    <label htmlFor="travelers" className="block text-sm font-medium text-gray-700 mb-2">
+                                        Number of Travellers
+                                    </label>
+                                    <input
+                                        type="number"
+                                        id="travelers"
+                                        name="travelers"
+                                        value={formData.travelers}
+                                        onChange={handleChange}
+                                        min={1}
+                                        placeholder="e.g. 2"
+                                        className="w-full px-4 py-3 border border-gray-300 rounded focus:ring-1 focus:ring-orange-500 focus:border-orange-500 outline-none"
+                                    />
                                 </div>
                             </div>
 

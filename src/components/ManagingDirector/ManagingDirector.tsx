@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 const director = {
     name: 'Ahebwa Evans',
     title: 'Founder & Managing Director, Eyre Gorilla Adventures Ltd',
-    photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1787423074/WhatsApp_Image_2026-08-22_at_20.31.18_opox3y.jpg',
+    photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1795464702/WhatsApp_Image_2026-11-23_at_19.59.48_prydl0.jpg',
     whatsapp: 'https://wa.me/256750537127?text=Hello%20Evans%2C%20I%20would%20like%20to%20plan%20a%20safari.',
 };
 

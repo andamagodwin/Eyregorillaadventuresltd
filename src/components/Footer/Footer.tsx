@@ -62,9 +62,27 @@ const Footer = () => {
                                 </span>
                             </div>
                         </a>
-                        <p className="text-sm text-gray-400 leading-relaxed mb-6">
+                        <p className="text-sm text-gray-400 leading-relaxed mb-3">
                             Expert-guided safari tours across Uganda, run by a local team since 2010.
                         </p>
+                        <p className="text-sm text-gray-400 leading-relaxed mb-6">
+                            Proudly represented on{' '}
+                            <a
+                                href="https://www.safaribookings.com"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-white hover:text-orange-400 transition-colors underline underline-offset-2"
+                            >
+                                SafariBookings.com
+                            </a>
+                            .
+                        </p>
+                        <div className="mb-6 flex w-fit max-w-full items-center gap-2 rounded-2xl border border-gray-700 bg-gray-800/60 px-3 py-1.5">
+                            <svg className="h-3.5 w-3.5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                            <span className="text-xs font-medium tracking-wide text-gray-300">
+                                Uganda Tourism Board Licensed · UTB/RTT/TT/2026/102620
+                            </span>
+                        </div>
                         <div className="flex gap-3">
                             <a href="https://www.facebook.com/share/1FK9hLGhQV/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="w-9 h-9 bg-gray-800 hover:bg-gray-700 rounded flex items-center justify-center transition-colors">
                                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">

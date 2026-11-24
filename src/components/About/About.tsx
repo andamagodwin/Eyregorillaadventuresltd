@@ -1,4 +1,18 @@
 const About = () => {
+    const scrollToContact = () => {
+        const targetElement = document.getElementById('contact');
+        if (targetElement) {
+            const headerOffset = 80;
+            const elementPosition = targetElement.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        }
+    };
+
     return (
         <section id="about" className="relative bg-white -mt-1 z-10">
             {/* Content */}
@@ -29,6 +43,16 @@ const About = () => {
                                 Our guides have spent years in these parks and know them well, so you travel
                                 in good hands and in comfort.
                             </p>
+
+                            <div className="pt-64">
+                                <button
+                                    type="button"
+                                    onClick={scrollToContact}
+                                    className="inline-flex items-center gap-2 px-10 py-4 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-semibold uppercase tracking-wider text-base transition-colors duration-300"
+                                >
+                                    Let&rsquo;s start your Journey Together
+                                </button>
+                            </div>
                         </div>
 
                         {/* Right Content - Premium Collage */}
