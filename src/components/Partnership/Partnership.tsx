@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { CheckmarkCircle02Icon, WhatsappIcon } from '@hugeicons/core-free-icons';
 
@@ -18,16 +19,6 @@ const groundServices = [
 ];
 
 const Partnership = () => {
-    const scrollToContact = () => {
-        const el = document.getElementById('contact');
-        if (el) {
-            window.scrollTo({
-                top: el.getBoundingClientRect().top + window.pageYOffset - 80,
-                behavior: 'smooth',
-            });
-        }
-    };
-
     return (
         <section
             id="partnership"
@@ -113,13 +104,12 @@ const Partnership = () => {
                             </div>
 
                             <div className="border-t border-white/10 pt-6 flex flex-col gap-3">
-                                <button
-                                    type="button"
-                                    onClick={scrollToContact}
-                                    className="w-full px-8 py-3.5 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-semibold uppercase tracking-wider text-sm transition-colors duration-300"
+                                <Link
+                                    to="/travel-partners"
+                                    className="w-full text-center px-8 py-3.5 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-semibold uppercase tracking-wider text-sm transition-colors duration-300"
                                 >
                                     Partner With Us
-                                </button>
+                                </Link>
                                 <a
                                     href="https://wa.me/256750537127?text=Hello%20Eyre%20Gorilla%20Adventures%2C%20I%20am%20interested%20in%20becoming%20an%20Eyre%20Travel%20Partner."
                                     target="_blank"

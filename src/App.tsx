@@ -39,6 +39,7 @@ const Donate = lazy(() => import('./components/Donate'))
 const Estimate = lazy(() => import('./components/Estimate'))
 const BookingHowItWorks = lazy(() => import('./components/BookingHowItWorks'))
 const AboutPage = lazy(() => import('./components/AboutPage'))
+const TravelPartners = lazy(() => import('./components/TravelPartners'))
 
 const HomePage = () => (
   <>
@@ -106,6 +107,11 @@ function App() {
         <Route path="/about" element={
           <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" /></div>}>
             <AboutPage />
+          </Suspense>
+        } />
+        <Route path="/travel-partners" element={
+          <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" /></div>}>
+            <TravelPartners />
           </Suspense>
         } />
       </Routes>
