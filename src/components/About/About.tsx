@@ -1,3 +1,14 @@
+const experiences = [
+    'Mountain gorilla trekking and habituation experiences.',
+    'Chimpanzee tracking and forest adventures.',
+    'Wildlife safaris and game drives.',
+    'Birdwatching and nature experiences.',
+    'Boat cruises and scenic excursions.',
+    'Cultural encounters and community experiences.',
+    'Hiking, adventure tours and private transfers.',
+    'Carefully selected accommodation and personalised safari arrangements.',
+];
+
 const About = () => {
     const scrollToContact = () => {
         const targetElement = document.getElementById('contact');
@@ -30,42 +41,24 @@ const About = () => {
                             </div>
 
                             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                                A Journey Born from Passion, Inspired by Nature.
+                                A Journey Born from Passion, Inspired by Nature
                             </h2>
 
-                            <p className="text-lg text-gray-600 leading-relaxed">
-                                Eyre Gorilla Adventures Ltd was founded in Uganda with a simple but meaningful vision: to share the beauty, wildlife, cultures and extraordinary experiences of East Africa with travellers from around the world.
+                            <p className="text-xl font-medium text-gray-800 leading-relaxed">
+                                More than a safari. A connection to Africa, its wildlife, people and extraordinary landscapes.
                             </p>
 
                             <p className="text-lg text-gray-600 leading-relaxed">
-                                What began as a personal passion for tourism and adventure has grown into a journey of building meaningful travel experiences that connect people with nature, wildlife and local communities.
+                                Eyre Gorilla Adventures Ltd is a Uganda-based tour and travel company founded on a genuine passion for nature, wildlife, adventure and cultural discovery. What began as a personal dream to share the beauty of Uganda with the world has grown into a vision of creating meaningful travel experiences across East Africa.
                             </p>
 
                             <p className="text-lg text-gray-600 leading-relaxed">
-                                Rooted in Uganda, the home of mountain gorillas and some of Africa’s most remarkable natural treasures, we specialise in creating personalised safari experiences across Uganda, Rwanda and Tanzania. From unforgettable gorilla trekking and chimpanzee encounters to exciting wildlife safaris, scenic landscapes and cultural experiences, every journey is thoughtfully designed around our guests.
+                                Rooted in the heart of Uganda, the home of mountain gorillas, our journey is inspired by the remarkable landscapes, rich biodiversity and welcoming cultures that make this part of Africa truly special.
                             </p>
 
                             <p className="text-lg text-gray-600 leading-relaxed">
-                                At Eyre Gorilla Adventures, we believe a safari is more than simply visiting destinations. It is about discovering new perspectives, creating lasting memories, connecting with people and appreciating the natural world.
+                                We believe every traveller deserves more than simply visiting a destination. They deserve to experience it, understand it and connect with the people and places that make it unique.
                             </p>
-
-                            <p className="text-lg text-gray-600 leading-relaxed">
-                                Our journey is guided by a commitment to authentic experiences, responsible tourism and genuine hospitality. Through our growing network of professional guides and trusted local partners, we aim to make every adventure special.
-                            </p>
-
-                            <p className="text-lg font-bold text-gray-900 leading-relaxed">
-                                Eyre Gorilla Adventures – Uncovering Hidden Gems.
-                            </p>
-
-                            <div className="pt-8">
-                                <button
-                                    type="button"
-                                    onClick={scrollToContact}
-                                    className="inline-flex items-center gap-2 px-10 py-4 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-semibold uppercase tracking-wider text-base transition-colors duration-300"
-                                >
-                                    Let&rsquo;s start your Journey Together
-                                </button>
-                            </div>
                         </div>
 
                         {/* Right Content - Premium Collage */}
@@ -126,6 +119,92 @@ const About = () => {
                                 />
                             </div>
 
+                        </div>
+                    </div>
+
+                    {/* Detailed Story, Offerings, Difference & Commitment */}
+                    <div className="mt-16 lg:mt-24 grid md:grid-cols-2 gap-8 lg:gap-10">
+                        {/* Our Story */}
+                        <div className="bg-gray-50 rounded-3xl p-8 md:p-10 border border-gray-100 space-y-4">
+                            <h3 className="text-2xl font-bold text-gray-900">Our Story</h3>
+                            <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+                                Eyre Gorilla Adventures was established with a simple but meaningful ambition: to showcase the beauty of East Africa while creating memorable experiences for travellers from around the world.
+                            </p>
+                            <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+                                Our passion for tourism goes beyond wildlife sightings. It comes from the excitement of exploring new landscapes, encountering extraordinary wildlife, learning from local communities and discovering the stories behind every destination.
+                            </p>
+                            <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+                                From the mist-covered forests of Bwindi to the vast savannahs of Queen Elizabeth National Park, the chimpanzee habitats of Kibale and the beautiful lakes and mountains of the region, we invite travellers to discover East Africa through experiences that are thoughtfully planned and personally meaningful.
+                            </p>
+                        </div>
+
+                        {/* What We Do */}
+                        <div className="bg-gray-50 rounded-3xl p-8 md:p-10 border border-gray-100 space-y-4">
+                            <h3 className="text-2xl font-bold text-gray-900">What We Do</h3>
+                            <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+                                We specialise in tailor-made safari and travel experiences across Uganda, Rwanda and Tanzania.
+                            </p>
+                            <p className="text-base md:text-lg font-medium text-gray-800">
+                                Our experiences include:
+                            </p>
+                            <ul className="space-y-2.5 text-base text-gray-600">
+                                {experiences.map((item) => (
+                                    <li key={item} className="flex items-start gap-3">
+                                        <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-orange-500" />
+                                        <span className="leading-relaxed">{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <p className="text-base md:text-lg text-gray-600 leading-relaxed pt-1">
+                                Whether you are planning a private luxury safari, a comfortable mid-range holiday or a journey designed around a particular interest, we work to create an experience that reflects your expectations, travel style and budget.
+                            </p>
+                        </div>
+
+                        {/* The Eyre Difference */}
+                        <div className="bg-gray-50 rounded-3xl p-8 md:p-10 border border-gray-100 space-y-4">
+                            <h3 className="text-2xl font-bold text-gray-900">The Eyre Difference</h3>
+                            <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+                                We believe exceptional travel is built on genuine care, local knowledge and attention to detail.
+                            </p>
+                            <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+                                At Eyre Gorilla Adventures, we take time to understand what our travellers want before designing their journeys. We work with trusted accommodation partners, experienced local professionals and licensed safari guides to coordinate each experience with care.
+                            </p>
+                            <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+                                From your first inquiry to the end of your journey, our goal is to make your African adventure enjoyable, comfortable and memorable.
+                            </p>
+                        </div>
+
+                        {/* Our Commitment Beyond Adventure */}
+                        <div className="bg-gray-50 rounded-3xl p-8 md:p-10 border border-gray-100 space-y-4">
+                            <h3 className="text-2xl font-bold text-gray-900">Our Commitment Beyond Adventure</h3>
+                            <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+                                We believe tourism should create positive connections between travellers, nature and local communities.
+                            </p>
+                            <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+                                Through our vision for responsible tourism and the Eyre Children Foundation, we aspire to extend the benefits of travel beyond the destinations themselves by supporting vulnerable children and contributing to meaningful community initiatives.
+                            </p>
+                            <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+                                For us, discovering Africa is not only about the places we visit, but also about the lives we touch along the way.
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* Closing Tagline & CTA */}
+                    <div className="mt-14 text-center space-y-4">
+                        <p className="text-xl md:text-2xl font-bold text-gray-900">
+                            Eyre Gorilla Adventures Ltd &mdash; Uncovering Hidden Gems.
+                        </p>
+                        <p className="text-base md:text-lg font-medium text-orange-600 tracking-wide">
+                            Discover Africa. Connect with Nature. Experience More.
+                        </p>
+                        <div className="pt-4">
+                            <button
+                                type="button"
+                                onClick={scrollToContact}
+                                className="inline-flex items-center gap-2 px-10 py-4 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-semibold uppercase tracking-wider text-base transition-colors duration-300"
+                            >
+                                Let&rsquo;s start your Journey Together
+                            </button>
                         </div>
                     </div>
                 </div>
