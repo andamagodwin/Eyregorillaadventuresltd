@@ -19,6 +19,29 @@ const destinationOptions = [
     'Multiple destinations',
 ];
 
+const partnershipSteps = [
+    {
+        number: '01',
+        title: 'You Bring the Travellers',
+        body: 'As our travel partner, you introduce your clients to the beauty of Africa through your existing networks, marketing platforms and travel services. We work together to understand their interests, expectations and travel requirements.',
+    },
+    {
+        number: '02',
+        title: 'Eyre Handles the Safari Arrangements',
+        body: 'Our team takes care of the local safari arrangements, including customized itineraries, accommodation, transportation, trekking permits, activities and professional tour guides. We coordinate the experience to ensure your clients enjoy a smooth and memorable journey.',
+    },
+    {
+        number: '03',
+        title: 'We Agree on Partnership Commissions',
+        body: 'We believe in fair and transparent business relationships. Commission rates are discussed and agreed upon based on the safari package, duration and booking value. Commissions are payable according to the agreed terms after a booking is confirmed.',
+    },
+    {
+        number: '04',
+        title: 'We Grow Together',
+        body: 'Our goal goes beyond individual bookings. We aim to establish lasting relationships with our partners through reliable service, consistent communication and mutual support. Together, we can expand our reach, create more opportunities and introduce more travellers to the wonders of East Africa.',
+    },
+];
+
 const nextSteps = [
     'Our team reviews your application.',
     'We contact you to discuss your business and partnership interests.',
@@ -129,6 +152,51 @@ const TravelPartners = () => {
                     <p className="text-lg md:text-xl text-zinc-300 mt-4 max-w-2xl mx-auto leading-relaxed">
                         Let&rsquo;s grow together. Complete the application below and our team will review your details and get back to you.
                     </p>
+                </div>
+            </section>
+
+            {/* How Our Partnership Works */}
+            <section className="bg-white py-14 md:py-20 px-6 md:px-12 lg:px-20 border-b border-gray-100">
+                <div className="max-w-5xl mx-auto">
+                    <div className="text-center max-w-3xl mx-auto">
+                        <span className="text-orange-500 font-bold text-xs md:text-sm uppercase tracking-wider font-['Campuni']">
+                            Collaboration Process
+                        </span>
+                        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-3">
+                            How Our Partnership Works
+                        </h2>
+                        <p className="text-base md:text-lg text-gray-600 mt-4 leading-relaxed">
+                            We believe successful partnerships are built on trust, clear communication and shared goals. Our collaboration process is designed to make working with Eyre Gorilla Adventures Ltd simple, reliable and rewarding.
+                        </p>
+                    </div>
+
+                    <div className="mt-12 grid md:grid-cols-2 gap-6 lg:gap-8">
+                        {partnershipSteps.map((step) => (
+                            <div
+                                key={step.number}
+                                className="rounded-3xl bg-zinc-50 border border-gray-200/80 p-7 md:p-8 space-y-3"
+                            >
+                                <span className="inline-flex items-center justify-center rounded-full bg-orange-500/10 text-orange-600 font-bold text-sm px-3.5 py-1">
+                                    {step.number}.
+                                </span>
+                                <h3 className="text-xl font-bold text-gray-900">
+                                    {step.title}
+                                </h3>
+                                <p className="text-gray-600 leading-relaxed">
+                                    {step.body}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="mt-10 rounded-2xl bg-orange-50 border border-orange-100 px-6 py-6 text-center space-y-1.5">
+                        <p className="text-lg font-medium text-gray-800">
+                            Together, let&rsquo;s make every African journey unforgettable.
+                        </p>
+                        <p className="text-base font-bold text-gray-900">
+                            Eyre Gorilla Adventures Ltd &ndash; Uncovering Hidden Gems.
+                        </p>
+                    </div>
                 </div>
             </section>
 
