@@ -30,21 +30,34 @@ const About = () => {
                             </div>
 
                             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                                Experience the Magic of Uganda
+                                A Journey Born from Passion, Inspired by Nature.
                             </h2>
 
                             <p className="text-lg text-gray-600 leading-relaxed">
-                                Uganda packs a huge range of landscapes into one country.
-                                From the misty mountains where gorillas live to the wide savannas full of wildlife,
-                                there's always something new to see.
+                                Eyre Gorilla Adventures Ltd was founded in Uganda with a simple but meaningful vision: to share the beauty, wildlife, cultures and extraordinary experiences of East Africa with travellers from around the world.
                             </p>
 
                             <p className="text-lg text-gray-600 leading-relaxed">
-                                Our guides have spent years in these parks and know them well, so you travel
-                                in good hands and in comfort.
+                                What began as a personal passion for tourism and adventure has grown into a journey of building meaningful travel experiences that connect people with nature, wildlife and local communities.
                             </p>
 
-                            <div className="pt-64">
+                            <p className="text-lg text-gray-600 leading-relaxed">
+                                Rooted in Uganda, the home of mountain gorillas and some of Africa’s most remarkable natural treasures, we specialise in creating personalised safari experiences across Uganda, Rwanda and Tanzania. From unforgettable gorilla trekking and chimpanzee encounters to exciting wildlife safaris, scenic landscapes and cultural experiences, every journey is thoughtfully designed around our guests.
+                            </p>
+
+                            <p className="text-lg text-gray-600 leading-relaxed">
+                                At Eyre Gorilla Adventures, we believe a safari is more than simply visiting destinations. It is about discovering new perspectives, creating lasting memories, connecting with people and appreciating the natural world.
+                            </p>
+
+                            <p className="text-lg text-gray-600 leading-relaxed">
+                                Our journey is guided by a commitment to authentic experiences, responsible tourism and genuine hospitality. Through our growing network of professional guides and trusted local partners, we aim to make every adventure special.
+                            </p>
+
+                            <p className="text-lg font-bold text-gray-900 leading-relaxed">
+                                Eyre Gorilla Adventures – Uncovering Hidden Gems.
+                            </p>
+
+                            <div className="pt-8">
                                 <button
                                     type="button"
                                     onClick={scrollToContact}

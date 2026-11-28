@@ -593,6 +593,12 @@ const ServiceDetail = () => {
                                     <p className="text-sm text-gray-500 text-center">
                                         We'll contact you within 24 hours to confirm your booking
                                     </p>
+                                    <p className="text-sm text-gray-500 text-center mt-2">
+                                        New here?{' '}
+                                        <Link to="/how-booking-works" className="font-semibold text-orange-600 hover:text-orange-700 underline underline-offset-2">
+                                            See how booking works
+                                        </Link>
+                                    </p>
                                 </form>
                             </div>
                         </div>

@@ -110,6 +110,7 @@ const Estimate = () => {
     }, [travelers, days, tier, activities, total]);
 
     const whatsappLink = `https://wa.me/${estimatorContact.whatsappNumber}?text=${encodeURIComponent(quoteMessage)}`;
+    const chatLink = `https://wa.me/${estimatorContact.whatsappNumber}?text=${encodeURIComponent('Hello Eyre Gorilla Adventures, I have a question about my safari estimate.')}`;
     const emailLink = `mailto:${estimatorContact.email}?subject=${encodeURIComponent('Safari quote request')}&body=${encodeURIComponent(quoteMessage)}`;
 
     const toggleActivity = (id: string) => {
@@ -276,6 +277,7 @@ const Estimate = () => {
                     </div>
 
                     {/* Result */}
+                    <div>
                     <div className="lg:sticky lg:top-24 rounded-2xl bg-[#0f0f0f] text-white p-6 md:p-8 shadow-sm">
                         <span className="text-orange-400 font-bold text-sm uppercase inline-block font-['Campuni']">
                             Your Estimate
@@ -333,6 +335,16 @@ const Estimate = () => {
                             availability and permit fees at booking time — your exact quote
                             is confirmed when you contact us.
                         </p>
+                    </div>
+                    <a
+                        href={chatLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] hover:bg-[#1eb85a] text-white font-semibold uppercase tracking-wider text-sm px-6 py-4 shadow-sm transition-colors duration-300 lg:sticky lg:top-auto"
+                    >
+                        <HugeiconsIcon icon={WhatsappIcon} size={20} />
+                        Chat on WhatsApp
+                    </a>
                     </div>
                 </div>
             </section>

@@ -16,14 +16,28 @@ const Languages = () => {
                     <span
                         className="text-orange-500 font-bold text-sm md:text-base uppercase mb-4 inline-block font-['Campuni']"
                     >
-                        Global Connection
+                        Global Connections, Local Expertise
                     </span>
                     <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-4 leading-tight mb-6">
-                        We Speak Your Language
+                        Connecting Travellers to Africa, One Journey at a Time.
                     </h2>
-                    <p className="text-lg text-gray-600 max-w-xl leading-relaxed">
-                        Our team speaks the main international and local languages, so communication is never a barrier on your trip.
-                    </p>
+                    <div className="space-y-4 text-lg text-gray-600 max-w-xl leading-relaxed">
+                        <p>
+                            At Eyre Gorilla Adventures Ltd, we believe that language, culture and distance should never stand between you and the adventure of a lifetime.
+                        </p>
+                        <p>
+                            We welcome travellers from different parts of the world and work to make every guest feel comfortable, understood and valued throughout their journey.
+                        </p>
+                        <p>
+                            With our local knowledge, international connections and multilingual communication, we help travellers plan their African adventures with confidence, from the first enquiry to the final farewell.
+                        </p>
+                        <p>
+                            Whether you are travelling from Europe, the Americas, Asia or anywhere across the globe, our team is ready to help you discover the beauty of East Africa.
+                        </p>
+                        <p className="font-bold text-gray-900">
+                            Different cultures. Shared adventures. Unforgettable connections.
+                        </p>
+                    </div>
                 </div>
 
                 {/* Right side: Language Grid */}

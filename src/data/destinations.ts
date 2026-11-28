@@ -12,6 +12,9 @@ export interface Destination {
     heroImage: string;
     summary: string;
     intro: string;
+    storyHeading: string;
+    storyBody: string[];
+    storyClosing: string;
     highlights: string[];
     parks: DestinationPark[];
     quickFacts: { label: string; value: string }[];
@@ -39,6 +42,12 @@ export const destinations: Destination[] = [
         heroImage: `${IMG}v1779293922/eyre_gorilla/images/gorilla11.jpg`,
         summary: 'Mountain gorillas, chimpanzees and the Big Five within a single country, and short enough drives to see them on one trip.',
         intro: 'Uganda is our home country and the one we know best. Roughly half the world\'s mountain gorillas live in Bwindi Impenetrable Forest, Kibale holds one of the densest chimpanzee populations in Africa, and the savannah parks carry lions, elephants, buffalo and leopard. Because the parks sit relatively close together, you can combine forest trekking and classic game drives without long transfers or extra flights.',
+        storyHeading: 'Uganda – The Pearl of Africa',
+        storyBody: [
+            'Uganda is a destination of remarkable diversity, offering some of Africa’s most rewarding wildlife and nature experiences. Home to the endangered mountain gorillas of Bwindi Impenetrable National Park, the chimpanzees of Kibale Forest and the spectacular wildlife of Queen Elizabeth and Murchison Falls National Parks, Uganda offers an adventure for every traveller.',
+            'Explore breathtaking landscapes, cruise along the Kazinga Channel, discover the mighty River Nile and encounter some of Africa’s most fascinating wildlife. Beyond its national parks, Uganda welcomes you with warm hospitality, vibrant cultures and extraordinary natural beauty.',
+        ],
+        storyClosing: 'Discover Uganda. Experience the extraordinary.',
         highlights: [
             'Gorilla trekking in Bwindi Impenetrable Forest',
             'Chimpanzee tracking in Kibale Forest',
@@ -93,6 +102,13 @@ export const destinations: Destination[] = [
         heroImage: `${IMG}v1779293917/eyre_gorilla/images/gorilla/gorilla3.jpg`,
         summary: 'The short trip option. Kigali to the gorillas in about three hours, with good roads the whole way.',
         intro: 'Rwanda suits travellers who are short on time. The country is small, the roads are in good condition, and Volcanoes National Park is roughly a three hour drive from the airport in Kigali, so a gorilla trek is realistic on a three or four day trip. Permits cost more than in Uganda, but the trekking is generally shorter and the logistics are simpler. Rwanda also pairs well with Uganda if you want both countries on one itinerary.',
+        storyHeading: 'Rwanda – The Land of a Thousand Hills',
+        storyBody: [
+            'Rwanda is a beautiful country where rolling green hills, breathtaking landscapes and rich cultural heritage create an unforgettable travel experience.',
+            'Discover the mountain gorillas of Volcanoes National Park, explore the ancient rainforests of Nyungwe National Park and enjoy the peaceful shores of Lake Kivu. Rwanda also offers fascinating cultural experiences and the opportunity to explore Kigali, one of Africa’s most remarkable cities.',
+            'Whether you are seeking a gorilla trekking adventure, a nature escape or a cultural journey, Rwanda offers something truly special.',
+        ],
+        storyClosing: 'Discover Rwanda. Where nature meets inspiration.',
         highlights: [
             'Gorilla trekking in Volcanoes National Park',
             'Golden monkey tracking on the Virunga slopes',
@@ -142,6 +158,14 @@ export const destinations: Destination[] = [
         heroImage: `${IMG}v1779293911/eyre_gorilla/images/elephant.jpg`,
         summary: 'Open plains, big predator sightings and the Mara River crossings between July and October.',
         intro: 'Kenya is where the safari as most people picture it took shape. The Masai Mara delivers reliable big cat sightings across open grassland, and from July to October the wildebeest herds cross the Mara River from the Serengeti. Beyond the Mara, Amboseli sits under Kilimanjaro, the northern reserves hold species you will not find further south, and the coast is close enough to finish a trip on the Indian Ocean.',
+        storyHeading: 'Kenya – The Spirit of the African Safari',
+        storyBody: [
+            'Kenya is one of Africa’s most celebrated safari destinations, renowned for its spectacular wildlife, open savannahs and remarkable natural landscapes.',
+            'Experience the iconic plains of the Maasai Mara, witness the incredible Great Migration, encounter elephants beneath Mount Kilimanjaro in Amboseli and discover the unique wildlife of Samburu.',
+            'Beyond the wildlife, Kenya offers beautiful coastlines, rich cultural traditions and memorable encounters with local communities.',
+            'For travellers dreaming of the classic African safari, Kenya offers an experience filled with discovery and adventure.',
+        ],
+        storyClosing: 'Discover Kenya. Experience the wild heart of Africa.',
         highlights: [
             'Great Migration river crossings in the Masai Mara',
             'Large elephant herds at Amboseli with Kilimanjaro behind them',
@@ -191,6 +215,14 @@ export const destinations: Destination[] = [
         heroImage: `${IMG}v1779293941/eyre_gorilla/images/safari2.jpg`,
         summary: 'The Serengeti, the Ngorongoro Crater, Kilimanjaro and Zanzibar, usually combined on one longer trip.',
         intro: 'Tanzania holds the largest protected areas in the region. The wildebeest herds move through the Serengeti all year, so the question is where they are rather than whether you will see them, and the calving season on the southern plains between January and March is the best time for predator activity. The northern circuit links the Serengeti, Ngorongoro and Tarangire on one road route, and most trips end either on Kilimanjaro or on Zanzibar.',
+        storyHeading: 'Tanzania – A World of Natural Wonders',
+        storyBody: [
+            'Tanzania is home to some of Africa’s most iconic natural treasures, offering extraordinary wildlife encounters and breathtaking scenery.',
+            'Explore the endless plains of the Serengeti, discover the wildlife-rich Ngorongoro Crater, experience the beauty of Tarangire National Park and admire the majestic Mount Kilimanjaro.',
+            'For those seeking relaxation after an exciting safari, Zanzibar offers beautiful beaches, turquoise waters and a fascinating cultural heritage.',
+            'From thrilling game drives to peaceful coastal escapes, Tanzania brings together adventure, nature and relaxation.',
+        ],
+        storyClosing: 'Discover Tanzania. Let Africa leave its mark on you.',
         highlights: [
             'The Great Migration across the Serengeti throughout the year',
             'Calving season on the southern plains from January to March',

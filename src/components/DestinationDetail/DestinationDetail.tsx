@@ -53,6 +53,49 @@ const DestinationDetail = () => {
                 </div>
             </div>
 
+            {/* Explore East Africa + country story */}
+            <section className="bg-[#faf8f2] border-b border-[#e8e0d0]">
+                <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-12 md:py-16">
+                    <span className="text-orange-500 font-bold text-sm md:text-base uppercase block font-['Campuni']">
+                        Explore East Africa
+                    </span>
+                    <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-4 leading-tight">
+                        Discover Africa Beyond the Ordinary
+                    </h2>
+                    <div className="mt-6 space-y-5 text-lg text-gray-700 leading-relaxed max-w-4xl">
+                        <p>
+                            East Africa is a land of extraordinary landscapes, remarkable
+                            wildlife, rich cultures and unforgettable adventures. From
+                            mist-covered mountain forests and endless savannah plains to
+                            beautiful lakes and vibrant communities, every destination has a
+                            story waiting to be discovered.
+                        </p>
+                        <p>
+                            At Eyre Gorilla Adventures Ltd, we create personalised journeys
+                            that bring you closer to the natural beauty and cultural
+                            heritage of Africa. Whether you dream of meeting mountain
+                            gorillas, watching elephants roam freely across the savannah or
+                            experiencing the traditions of local communities, we help you
+                            discover Africa in a meaningful way.
+                        </p>
+                    </div>
+
+                    <div className="mt-12 pt-10 border-t border-[#e8e0d0] max-w-4xl">
+                        <h3 className="text-2xl md:text-3xl font-bold text-gray-900 font-['Campuni']">
+                            {destination.storyHeading}
+                        </h3>
+                        <div className="mt-5 space-y-5 text-[17px] text-gray-700 leading-relaxed">
+                            {destination.storyBody.map((paragraph) => (
+                                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+                            ))}
+                        </div>
+                        <p className="mt-6 text-lg font-bold text-gray-900">
+                            {destination.storyClosing}
+                        </p>
+                    </div>
+                </div>
+            </section>
+
             <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-16">
                 {/* Back link */}
                 <Link
@@ -217,6 +260,19 @@ const DestinationDetail = () => {
                                 </div>
                             </Link>
                         ))}
+                    </div>
+                </section>
+
+                {/* Journey CTA */}
+                <section className="mt-16 rounded-2xl bg-gray-900 text-white px-6 py-12 md:p-12 text-center overflow-hidden relative">
+                    <div className="relative z-10 max-w-2xl mx-auto">
+                        <h2 className="text-3xl md:text-4xl font-bold font-['Campuni']">Your Journey Starts Here</h2>
+                        <p className="text-gray-300 mt-4 text-lg leading-relaxed">Every traveller has a different dream. Let us help you turn yours into an unforgettable African adventure.</p>
+                        <p className="text-orange-400 font-bold mt-4 uppercase text-sm tracking-wider">Eyre Gorilla Adventures Ltd – Uncovering Hidden Gems.</p>
+                        <div className="flex flex-col sm:flex-row justify-center gap-3 mt-8">
+                            <Link to="/estimate" className="px-8 py-3 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm uppercase text-center transition-colors">Estimate cost</Link>
+                            <Link to="/#contact" className="px-8 py-3 rounded-full border border-white/30 hover:bg-white/10 text-white font-semibold text-sm uppercase text-center transition-colors">Talk to us</Link>
+                        </div>
                     </div>
                 </section>
             </div>

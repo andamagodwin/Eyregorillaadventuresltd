@@ -25,7 +25,7 @@ const teamMembers = [
         initials: 'LB',
         name: 'Liam Botha',
         role: 'Wildlife Photographer',
-        bio: "Photographs Uganda's wildlife in its natural setting, capturing the animals and landscapes you will meet on safari.",
+        bio: "Photographs Africa's wildlife in its natural setting, capturing the animals and landscapes you will meet on safari.",
         handle: 'liambotha_wildlife',
         photo: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto,c_thumb,g_face,w_300,h_300,z_0.6/v1793562327/WhatsApp_Image_2026-10-29_at_20.04.44_1_baxc8p.jpg',
     },

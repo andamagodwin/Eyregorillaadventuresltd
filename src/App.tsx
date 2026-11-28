@@ -7,6 +7,7 @@ import ManagingDirector from './components/ManagingDirector'
 import About from './components/About'
 import ChildrenFoundation from './components/ChildrenFoundation'
 import WhyUs from './components/WhyUs'
+import HowBookingWorksCTA from './components/HowBookingWorksCTA'
 import HowItWorks from './components/HowitWorks'
 import Gallery from './components/Gallery'
 import Services from './components/Services'
@@ -23,8 +24,8 @@ import BigFive from './components/BigFive'
 import UglyFive from './components/UglyFive'
 import Connect from './components/Connect'
 import FAQ from './components/FAQ'
-import MapSection from './components/MapSection'
 import Destinations from './components/Destinations'
+import CountryComparison from './components/CountryComparison'
 import Stats from './components/Stats'
 import MedicalAssurance from './components/MedicalAssurance'
 import TrekkingChecklist from './components/TrekkingChecklist'
@@ -35,6 +36,7 @@ const ServiceDetail = lazy(() => import('./components/ServiceDetail'))
 const DestinationDetail = lazy(() => import('./components/DestinationDetail'))
 const Donate = lazy(() => import('./components/Donate'))
 const Estimate = lazy(() => import('./components/Estimate'))
+const BookingHowItWorks = lazy(() => import('./components/BookingHowItWorks'))
 
 const HomePage = () => (
   <>
@@ -45,14 +47,15 @@ const HomePage = () => (
     <ChildrenFoundation />
     <Mission />
     <Destinations />
+    <CountryComparison />
     <WhyUs />
     <HowItWorks />
+    <HowBookingWorksCTA />
     <TrekkingChecklist />
     <Gallery />
     <Languages />
     <BestTimeToVisit />
     <FAQ />
-    <MapSection />
     <Services />
     <BigFive />
     <UglyFive />
@@ -90,6 +93,11 @@ function App() {
         <Route path="/estimate" element={
           <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" /></div>}>
             <Estimate />
+          </Suspense>
+        } />
+        <Route path="/how-booking-works" element={
+          <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" /></div>}>
+            <BookingHowItWorks />
           </Suspense>
         } />
       </Routes>
