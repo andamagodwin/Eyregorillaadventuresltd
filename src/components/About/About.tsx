@@ -1,19 +1,6 @@
-import { useState } from 'react';
-
-const experiences = [
-    'Mountain gorilla trekking and habituation experiences.',
-    'Chimpanzee tracking and forest adventures.',
-    'Wildlife safaris and game drives.',
-    'Birdwatching and nature experiences.',
-    'Boat cruises and scenic excursions.',
-    'Cultural encounters and community experiences.',
-    'Hiking, adventure tours and private transfers.',
-    'Carefully selected accommodation and personalised safari arrangements.',
-];
+import { Link } from 'react-router-dom';
 
 const About = () => {
-    const [isExpanded, setIsExpanded] = useState(false);
-
     const scrollToContact = () => {
         const targetElement = document.getElementById('contact');
         if (targetElement) {
@@ -65,33 +52,29 @@ const About = () => {
                             </p>
 
                             <div className="pt-2 flex flex-wrap items-center gap-4">
-                                <button
-                                    type="button"
-                                    onClick={() => setIsExpanded((prev) => !prev)}
-                                    aria-expanded={isExpanded}
+                                <Link
+                                    to="/about"
                                     className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border-2 border-orange-500 text-orange-600 hover:bg-orange-50 font-semibold uppercase tracking-wider text-sm transition-colors duration-300"
                                 >
-                                    {isExpanded ? 'Read Less' : 'Read More'}
+                                    Read More
                                     <svg
-                                        className={`w-4 h-4 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`}
+                                        className="w-4 h-4"
                                         fill="none"
                                         viewBox="0 0 24 24"
                                         stroke="currentColor"
                                         strokeWidth={2.5}
                                     >
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                                     </svg>
-                                </button>
+                                </Link>
 
-                                {!isExpanded && (
-                                    <button
-                                        type="button"
-                                        onClick={scrollToContact}
-                                        className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-semibold uppercase tracking-wider text-sm md:text-base transition-colors duration-300"
-                                    >
-                                        Let&rsquo;s start your Journey Together
-                                    </button>
-                                )}
+                                <button
+                                    type="button"
+                                    onClick={scrollToContact}
+                                    className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-semibold uppercase tracking-wider text-sm md:text-base transition-colors duration-300"
+                                >
+                                    Let&rsquo;s start your Journey Together
+                                </button>
                             </div>
                         </div>
 
@@ -155,103 +138,6 @@ const About = () => {
 
                         </div>
                     </div>
-
-                    {/* Detailed Story, Offerings, Difference & Commitment */}
-                    {isExpanded && (
-                        <>
-                            <div className="mt-16 lg:mt-20 grid md:grid-cols-2 gap-8 lg:gap-10">
-                                {/* Our Story */}
-                                <div className="bg-gray-50 rounded-3xl p-8 md:p-10 border border-gray-100 space-y-4">
-                                    <h3 className="text-2xl font-bold text-gray-900">Our Story</h3>
-                                    <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-                                        Eyre Gorilla Adventures was established with a simple but meaningful ambition: to showcase the beauty of East Africa while creating memorable experiences for travellers from around the world.
-                                    </p>
-                                    <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-                                        Our passion for tourism goes beyond wildlife sightings. It comes from the excitement of exploring new landscapes, encountering extraordinary wildlife, learning from local communities and discovering the stories behind every destination.
-                                    </p>
-                                    <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-                                        From the mist-covered forests of Bwindi to the vast savannahs of Queen Elizabeth National Park, the chimpanzee habitats of Kibale and the beautiful lakes and mountains of the region, we invite travellers to discover East Africa through experiences that are thoughtfully planned and personally meaningful.
-                                    </p>
-                                </div>
-
-                                {/* What We Do */}
-                                <div className="bg-gray-50 rounded-3xl p-8 md:p-10 border border-gray-100 space-y-4">
-                                    <h3 className="text-2xl font-bold text-gray-900">What We Do</h3>
-                                    <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-                                        We specialise in tailor-made safari and travel experiences across Uganda, Rwanda and Tanzania.
-                                    </p>
-                                    <p className="text-base md:text-lg font-medium text-gray-800">
-                                        Our experiences include:
-                                    </p>
-                                    <ul className="space-y-2.5 text-base text-gray-600">
-                                        {experiences.map((item) => (
-                                            <li key={item} className="flex items-start gap-3">
-                                                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-orange-500" />
-                                                <span className="leading-relaxed">{item}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                    <p className="text-base md:text-lg text-gray-600 leading-relaxed pt-1">
-                                        Whether you are planning a private luxury safari, a comfortable mid-range holiday or a journey designed around a particular interest, we work to create an experience that reflects your expectations, travel style and budget.
-                                    </p>
-                                </div>
-
-                                {/* The Eyre Difference */}
-                                <div className="bg-gray-50 rounded-3xl p-8 md:p-10 border border-gray-100 space-y-4">
-                                    <h3 className="text-2xl font-bold text-gray-900">The Eyre Difference</h3>
-                                    <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-                                        We believe exceptional travel is built on genuine care, local knowledge and attention to detail.
-                                    </p>
-                                    <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-                                        At Eyre Gorilla Adventures, we take time to understand what our travellers want before designing their journeys. We work with trusted accommodation partners, experienced local professionals and licensed safari guides to coordinate each experience with care.
-                                    </p>
-                                    <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-                                        From your first inquiry to the end of your journey, our goal is to make your African adventure enjoyable, comfortable and memorable.
-                                    </p>
-                                </div>
-
-                                {/* Our Commitment Beyond Adventure */}
-                                <div className="bg-gray-50 rounded-3xl p-8 md:p-10 border border-gray-100 space-y-4">
-                                    <h3 className="text-2xl font-bold text-gray-900">Our Commitment Beyond Adventure</h3>
-                                    <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-                                        We believe tourism should create positive connections between travellers, nature and local communities.
-                                    </p>
-                                    <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-                                        Through our vision for responsible tourism and the Eyre Children Foundation, we aspire to extend the benefits of travel beyond the destinations themselves by supporting vulnerable children and contributing to meaningful community initiatives.
-                                    </p>
-                                    <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-                                        For us, discovering Africa is not only about the places we visit, but also about the lives we touch along the way.
-                                    </p>
-                                </div>
-                            </div>
-
-                            {/* Closing Tagline & CTA */}
-                            <div className="mt-14 text-center space-y-4">
-                                <p className="text-xl md:text-2xl font-bold text-gray-900">
-                                    Eyre Gorilla Adventures Ltd &mdash; Uncovering Hidden Gems.
-                                </p>
-                                <p className="text-base md:text-lg font-medium text-orange-600 tracking-wide">
-                                    Discover Africa. Connect with Nature. Experience More.
-                                </p>
-                                <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-                                    <button
-                                        type="button"
-                                        onClick={scrollToContact}
-                                        className="inline-flex items-center gap-2 px-10 py-4 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-semibold uppercase tracking-wider text-base transition-colors duration-300"
-                                    >
-                                        Let&rsquo;s start your Journey Together
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setIsExpanded(false)}
-                                        className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border-2 border-gray-300 text-gray-700 hover:bg-gray-100 font-semibold uppercase tracking-wider text-sm transition-colors duration-300"
-                                    >
-                                        Read Less
-                                    </button>
-                                </div>
-                            </div>
-                        </>
-                    )}
                 </div>
             </div>
         </section>
