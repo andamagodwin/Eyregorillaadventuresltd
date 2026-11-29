@@ -3,19 +3,25 @@ import { Leaf01Icon, HandHeartIcon, Compass01Icon } from '@hugeicons/core-free-i
 
 const pillars = [
     {
+        number: '01.',
         icon: Leaf01Icon,
-        title: 'Conservation First',
-        description: 'We plan trips that protect the forests and wildlife they depend on.',
+        title: 'Conservation & Wildlife Protection',
+        description:
+            'We believe Africa’s natural heritage is worth protecting. Through responsible tourism, we encourage respectful wildlife encounters, support conservation initiatives and promote the preservation of natural habitats. Our goal is to ensure that the remarkable wildlife and landscapes we enjoy today remain protected for generations to come.',
     },
     {
+        number: '02.',
         icon: HandHeartIcon,
-        title: 'Community Powered',
-        description: 'Local guides, lodges, and communities benefit directly from every safari.',
+        title: 'Supporting Local Communities',
+        description:
+            'We believe meaningful tourism should benefit the people who make every destination special. By working with local guides, communities, accommodation providers and tourism partners, we aim to create opportunities, support local livelihoods and celebrate the traditions, cultures and knowledge that make East Africa unique.',
     },
     {
+        number: '03.',
         icon: Compass01Icon,
-        title: 'Personally Guided',
-        description: 'Every itinerary is planned and followed through by someone who knows the parks.',
+        title: 'Meaningful & Personalised Travel Experiences',
+        description:
+            'Every traveller has a different dream, and every journey deserves thoughtful attention. We create personalised safari experiences shaped around individual interests, comfort and expectations. From wildlife encounters and cultural discoveries to breathtaking landscapes, we focus on genuine hospitality, attention to detail and memories that last a lifetime.',
     },
 ];
 
@@ -23,8 +29,11 @@ const Mission = () => {
     return (
         <section
             id="mission"
-            className="relative text-white py-20 md:py-24 px-6 md:px-12 lg:px-20 z-10 bg-[#0f0f0f] bg-cover bg-center"
-            style={{ backgroundImage: "linear-gradient(to bottom, rgba(15,15,15,0.55), rgba(15,15,15,0.75)), url('https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1793470179/WhatsApp_Image_2026-10-29_at_20.08.15_3_tugx7o.jpg')" }}
+            className="relative text-white py-20 md:py-28 px-6 md:px-12 lg:px-20 z-10 bg-[#0f0f0f] bg-cover bg-center"
+            style={{
+                backgroundImage:
+                    "linear-gradient(to bottom, rgba(15,15,15,0.68), rgba(15,15,15,0.86)), url('https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1793470179/WhatsApp_Image_2026-10-29_at_20.08.15_3_tugx7o.jpg')",
+            }}
         >
             <div className="max-w-4xl mx-auto text-center">
                 <span className="text-orange-400 font-bold text-sm md:text-base uppercase inline-block font-['Campuni']">
@@ -32,30 +41,49 @@ const Mission = () => {
                 </span>
 
                 <h2 className="text-3xl md:text-5xl font-bold mt-4 leading-tight">
-                    To Share Uganda's Wild Heart, Responsibly
+                    To Share Africa&rsquo;s Natural Wonders, Responsibly and Meaningfully
                 </h2>
 
-                <p className="text-lg text-zinc-300 mt-6 leading-relaxed max-w-2xl mx-auto">
-                    We exist to give travelers real access to Uganda's gorillas, chimpanzees, and parks,
-                    while protecting the forests and communities that make it possible. Every trip we plan
-                    puts your safety first, supports the people on the ground, and leaves the parks as wild
-                    as we found them.
-                </p>
+                <div className="mt-7 space-y-4 text-base md:text-lg text-zinc-200 leading-relaxed max-w-3xl mx-auto">
+                    <p>
+                        At Eyre Gorilla Adventures Ltd, our mission is to create meaningful, memorable and responsible travel experiences that connect people with the extraordinary beauty of Africa.
+                    </p>
+                    <p>
+                        We are committed to showcasing the natural treasures of Uganda, Rwanda and Tanzania through thoughtfully designed journeys that bring travellers closer to mountain gorillas, chimpanzees, diverse wildlife, breathtaking landscapes and the rich cultural heritage of East Africa.
+                    </p>
+                    <p>
+                        Beyond creating exceptional safari experiences, we believe tourism should make a positive difference. We strive to promote responsible wildlife encounters, support local communities, work alongside experienced local guides and tourism partners, and encourage the protection of the natural environments that make these destinations special.
+                    </p>
+                    <p>
+                        Through personalised service, genuine hospitality and a passion for exploration, we aim to make every journey more than just a holiday &mdash; creating lasting memories, meaningful connections and a deeper appreciation of Africa.
+                    </p>
+                    <p className="font-semibold text-white pt-1">
+                        Our mission is to share Africa with the world while helping preserve what makes it extraordinary for generations to come.
+                    </p>
+                </div>
             </div>
 
-            <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+            <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mt-14">
                 {pillars.map((pillar) => (
-                    <div key={pillar.title} className="text-center md:text-left">
-                        <HugeiconsIcon
-                            icon={pillar.icon}
-                            size={28}
-                            strokeWidth={1.5}
-                            className="text-orange-400 mx-auto md:mx-0"
-                        />
-                        <h3 className="text-lg font-bold mt-4 font-['Campuni']">
+                    <div
+                        key={pillar.title}
+                        className="rounded-2xl bg-black/45 backdrop-blur-sm border border-white/10 p-7 text-left space-y-3"
+                    >
+                        <div className="flex items-center justify-between">
+                            <HugeiconsIcon
+                                icon={pillar.icon}
+                                size={28}
+                                strokeWidth={1.5}
+                                className="text-orange-400"
+                            />
+                            <span className="text-xs font-bold uppercase tracking-wider text-orange-400">
+                                {pillar.number}
+                            </span>
+                        </div>
+                        <h3 className="text-lg font-bold text-white font-['Campuni'] leading-snug">
                             {pillar.title}
                         </h3>
-                        <p className="text-sm text-zinc-300 mt-2 leading-relaxed">
+                        <p className="text-sm text-zinc-200 leading-relaxed">
                             {pillar.description}
                         </p>
                     </div>
