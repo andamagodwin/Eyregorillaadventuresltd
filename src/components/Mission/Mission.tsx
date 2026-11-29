@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Leaf01Icon, HandHeartIcon, Compass01Icon } from '@hugeicons/core-free-icons';
 
@@ -6,26 +7,28 @@ const pillars = [
         number: '01.',
         icon: Leaf01Icon,
         title: 'Conservation & Wildlife Protection',
-        description:
-            'We believe Africa’s natural heritage is worth protecting. Through responsible tourism, we encourage respectful wildlife encounters, support conservation initiatives and promote the preservation of natural habitats. Our goal is to ensure that the remarkable wildlife and landscapes we enjoy today remain protected for generations to come.',
+        summary: 'We believe Africa’s natural heritage is worth protecting.',
+        more: 'Through responsible tourism, we encourage respectful wildlife encounters, support conservation initiatives and promote the preservation of natural habitats. Our goal is to ensure that the remarkable wildlife and landscapes we enjoy today remain protected for generations to come.',
     },
     {
         number: '02.',
         icon: HandHeartIcon,
         title: 'Supporting Local Communities',
-        description:
-            'We believe meaningful tourism should benefit the people who make every destination special. By working with local guides, communities, accommodation providers and tourism partners, we aim to create opportunities, support local livelihoods and celebrate the traditions, cultures and knowledge that make East Africa unique.',
+        summary: 'We believe meaningful tourism should benefit the people who make every destination special.',
+        more: 'By working with local guides, communities, accommodation providers and tourism partners, we aim to create opportunities, support local livelihoods and celebrate the traditions, cultures and knowledge that make East Africa unique.',
     },
     {
         number: '03.',
         icon: Compass01Icon,
         title: 'Meaningful & Personalised Travel Experiences',
-        description:
-            'Every traveller has a different dream, and every journey deserves thoughtful attention. We create personalised safari experiences shaped around individual interests, comfort and expectations. From wildlife encounters and cultural discoveries to breathtaking landscapes, we focus on genuine hospitality, attention to detail and memories that last a lifetime.',
+        summary: 'Every traveller has a different dream, and every journey deserves thoughtful attention.',
+        more: 'We create personalised safari experiences shaped around individual interests, comfort and expectations. From wildlife encounters and cultural discoveries to breathtaking landscapes, we focus on genuine hospitality, attention to detail and memories that last a lifetime.',
     },
 ];
 
 const Mission = () => {
+    const [isExpanded, setIsExpanded] = useState(false);
+
     return (
         <section
             id="mission"
@@ -48,22 +51,27 @@ const Mission = () => {
                     <p>
                         At Eyre Gorilla Adventures Ltd, our mission is to create meaningful, memorable and responsible travel experiences that connect people with the extraordinary beauty of Africa.
                     </p>
-                    <p>
-                        We are committed to showcasing the natural treasures of Uganda, Rwanda and Tanzania through thoughtfully designed journeys that bring travellers closer to mountain gorillas, chimpanzees, diverse wildlife, breathtaking landscapes and the rich cultural heritage of East Africa.
-                    </p>
-                    <p>
-                        Beyond creating exceptional safari experiences, we believe tourism should make a positive difference. We strive to promote responsible wildlife encounters, support local communities, work alongside experienced local guides and tourism partners, and encourage the protection of the natural environments that make these destinations special.
-                    </p>
-                    <p>
-                        Through personalised service, genuine hospitality and a passion for exploration, we aim to make every journey more than just a holiday &mdash; creating lasting memories, meaningful connections and a deeper appreciation of Africa.
-                    </p>
-                    <p className="font-semibold text-white pt-1">
-                        Our mission is to share Africa with the world while helping preserve what makes it extraordinary for generations to come.
-                    </p>
+
+                    {isExpanded && (
+                        <>
+                            <p>
+                                We are committed to showcasing the natural treasures of Uganda, Rwanda and Tanzania through thoughtfully designed journeys that bring travellers closer to mountain gorillas, chimpanzees, diverse wildlife, breathtaking landscapes and the rich cultural heritage of East Africa.
+                            </p>
+                            <p>
+                                Beyond creating exceptional safari experiences, we believe tourism should make a positive difference. We strive to promote responsible wildlife encounters, support local communities, work alongside experienced local guides and tourism partners, and encourage the protection of the natural environments that make these destinations special.
+                            </p>
+                            <p>
+                                Through personalised service, genuine hospitality and a passion for exploration, we aim to make every journey more than just a holiday &mdash; creating lasting memories, meaningful connections and a deeper appreciation of Africa.
+                            </p>
+                            <p className="font-semibold text-white pt-1">
+                                Our mission is to share Africa with the world while helping preserve what makes it extraordinary for generations to come.
+                            </p>
+                        </>
+                    )}
                 </div>
             </div>
 
-            <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mt-14">
+            <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mt-12">
                 {pillars.map((pillar) => (
                     <div
                         key={pillar.title}
@@ -84,10 +92,31 @@ const Mission = () => {
                             {pillar.title}
                         </h3>
                         <p className="text-sm text-zinc-200 leading-relaxed">
-                            {pillar.description}
+                            {pillar.summary}
+                            {isExpanded && ` ${pillar.more}`}
                         </p>
                     </div>
                 ))}
+            </div>
+
+            <div className="mt-10 text-center">
+                <button
+                    type="button"
+                    onClick={() => setIsExpanded((prev) => !prev)}
+                    aria-expanded={isExpanded}
+                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-orange-400/70 bg-black/30 backdrop-blur-sm text-orange-300 hover:bg-orange-500 hover:text-white hover:border-orange-500 font-semibold uppercase tracking-wider text-xs md:text-sm transition-colors duration-300"
+                >
+                    {isExpanded ? 'Read Less' : 'Read More'}
+                    <svg
+                        className={`w-4 h-4 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`}
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2.5}
+                    >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
             </div>
         </section>
     );
