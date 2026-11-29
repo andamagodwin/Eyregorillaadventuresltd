@@ -604,7 +604,7 @@ const MagicBento: React.FC<BentoProps> = ({
             <BentoCardGrid gridRef={gridRef}>
                 <div className="card-responsive grid gap-4 text-gray-900">
                     {cardsData.map((card, index) => {
-                        const baseClassName = `card flex flex-col justify-between relative aspect-[3/2] min-h-[180px] w-full max-w-full p-6 rounded-2xl border border-solid font-light overflow-hidden transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(0,0,0,0.1)] ${enableBorderGlow ? 'card--border-glow' : ''
+                        const baseClassName = `card flex flex-col justify-between relative ${textAutoHide ? 'aspect-[3/2] min-h-[180px]' : 'min-h-[300px]'} w-full max-w-full p-6 rounded-2xl border border-solid font-light overflow-hidden transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(0,0,0,0.1)] ${enableBorderGlow ? 'card--border-glow' : ''
                             }`;
 
                         const cardStyle = {
@@ -616,7 +616,7 @@ const MagicBento: React.FC<BentoProps> = ({
                             '--glow-intensity': '0',
                             '--glow-radius': '200px',
                             ...(card.image ? {
-                                backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.85)), url(${card.image})`,
+                                backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,${textAutoHide ? '0.3' : '0.45'}), rgba(0,0,0,${textAutoHide ? '0.85' : '0.9'})), url(${card.image})`,
                                 backgroundSize: 'cover',
                                 backgroundPosition: 'center',
                             } : {})
@@ -634,11 +634,16 @@ const MagicBento: React.FC<BentoProps> = ({
                                 clickEffect={clickEffect}
                                 enableMagnetism={enableMagnetism}
                             >
-                                <div className="card__header flex justify-between items-start gap-3 relative z-10 w-full">
+                                <div className="card__header flex justify-between items-start gap-3 relative z-10 w-full mb-4">
                                     {card.icon?.startsWith('/') ? (
                                         <img src={card.icon} alt={card.title} className="w-12 h-12 object-contain" />
                                     ) : (
                                         <span className="text-5xl">{card.icon}</span>
+                                    )}
+                                    {card.label && (
+                                        <span className="text-xs font-bold uppercase tracking-wider text-orange-400 bg-black/40 backdrop-blur-sm border border-white/15 rounded-full px-3 py-1">
+                                            {card.label}
+                                        </span>
                                     )}
                                 </div>
                                 <div className="card__content flex flex-col relative z-10">
