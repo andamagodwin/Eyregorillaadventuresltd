@@ -438,7 +438,7 @@ const Honeymoons = () => {
                             </p>
                         </div>
                         <div className="lg:col-span-5 grid grid-cols-3 gap-3">
-                            {[honeymoonImages[12], honeymoonImages[13], honeymoonImages[14]].map((img, i) => (
+                            {[honeymoonImages[11], honeymoonImages[12], honeymoonImages[15]].map((img, i) => (
                                 <div key={img} className="overflow-hidden rounded-2xl aspect-square shadow-md">
                                     <img
                                         src={img}

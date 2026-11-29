@@ -1,7 +1,6 @@
 export const honeymoonImages = [
     'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1795978036/eyre_gorilla/honeymoon/honeymoon-01.jpg',
     'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1795978038/eyre_gorilla/honeymoon/honeymoon-02.jpg',
-    'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1795978040/eyre_gorilla/honeymoon/honeymoon-03.jpg',
     'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1795978042/eyre_gorilla/honeymoon/honeymoon-04.jpg',
     'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1795978045/eyre_gorilla/honeymoon/honeymoon-05.jpg',
     'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1795978047/eyre_gorilla/honeymoon/honeymoon-06.jpg',
@@ -88,7 +87,7 @@ export const honeymoonDestinations: HoneymoonDestination[] = [
         whyChooseTitle: 'Why choose Uganda?',
         whyChoose:
             'Uganda is perfect for couples seeking an adventurous honeymoon with extraordinary wildlife encounters, beautiful landscapes and opportunities to enjoy intimate moments in nature.',
-        image: honeymoonImages[8],
+        image: honeymoonImages[3],
     },
     {
         id: 'rwanda',
@@ -109,7 +108,7 @@ export const honeymoonDestinations: HoneymoonDestination[] = [
         whyChooseTitle: 'Why choose Rwanda?',
         whyChoose:
             'Rwanda is an excellent choice for couples looking for mountain gorilla encounters, scenic landscapes, comfortable accommodation and a relatively compact travel experience.',
-        image: honeymoonImages[9],
+        image: honeymoonImages[4],
     },
     {
         id: 'tanzania',
@@ -130,7 +129,7 @@ export const honeymoonDestinations: HoneymoonDestination[] = [
         whyChooseTitle: 'Why choose Tanzania?',
         whyChoose:
             'Tanzania is ideal for couples dreaming of a classic African safari followed by a relaxing tropical beach holiday.',
-        image: honeymoonImages[10],
+        image: honeymoonImages[1],
     },
     {
         id: 'multi-country',
@@ -151,7 +150,7 @@ export const honeymoonDestinations: HoneymoonDestination[] = [
         whyChooseTitle: 'Seamless Coordination',
         whyChoose:
             'Our team will coordinate the different destinations, accommodation, transportation and experiences to create a seamless journey.',
-        image: honeymoonImages[11],
+        image: honeymoonImages[10],
     },
 ];
 
@@ -221,7 +220,7 @@ export const sampleJourneys = [
             'Discover local culture and scenic countryside.',
             'Enjoy peaceful evenings at carefully selected accommodation.',
         ],
-        image: honeymoonImages[15],
+        image: honeymoonImages[14],
     },
     {
         badge: '7 Days · Uganda',
@@ -237,7 +236,7 @@ export const sampleJourneys = [
             'Chimpanzee tracking in Kibale Forest, subject to itinerary timing and logistics.',
             'Romantic accommodation and personalised experiences.',
         ],
-        image: honeymoonImages[16],
+        image: honeymoonImages[5],
     },
     {
         badge: '10 Days · Uganda & Rwanda',
@@ -253,7 +252,7 @@ export const sampleJourneys = [
             'Exploring selected national parks and nature experiences.',
             'Comfortable accommodation and carefully coordinated transfers.',
         ],
-        image: honeymoonImages[5],
+        image: honeymoonImages[13],
     },
     {
         badge: '14 Days · Tanzania',
@@ -269,7 +268,7 @@ export const sampleJourneys = [
             'Romantic accommodation and selected private experiences.',
             'Enjoying coastal excursions and beautiful Indian Ocean sunsets.',
         ],
-        image: honeymoonImages[6],
+        image: honeymoonImages[9],
     },
 ];
 
