@@ -35,7 +35,7 @@ const Mission = () => {
             className="relative text-white py-20 md:py-28 px-6 md:px-12 lg:px-20 z-10 bg-[#0f0f0f] bg-cover bg-center"
             style={{
                 backgroundImage:
-                    "linear-gradient(to bottom, rgba(15,15,15,0.68), rgba(15,15,15,0.86)), url('https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1779293864/eyre_gorilla/images/chimp6.jpg')",
+                    "linear-gradient(to bottom, rgba(15,15,15,0.68), rgba(15,15,15,0.86)), url('https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1796028860/eyre_gorilla/batwa-mission.jpg')",
             }}
         >
             <div className="max-w-4xl mx-auto text-center">
