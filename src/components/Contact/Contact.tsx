@@ -106,6 +106,23 @@ const Contact = () => {
                             Your adventure starts with a simple conversation.
                         </p>
                     </div>
+                    <div className="mt-7">
+                        <Link
+                            to="/contact"
+                            className="inline-flex items-center gap-2 px-7 py-3 rounded-full border-2 border-orange-500 text-orange-600 hover:bg-orange-500 hover:text-white font-semibold uppercase tracking-wider text-xs md:text-sm transition-colors duration-300"
+                        >
+                            Read More &mdash; Booking Process &amp; FAQs
+                            <svg
+                                className="w-4 h-4"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth={2.5}
+                            >
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </Link>
+                    </div>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">

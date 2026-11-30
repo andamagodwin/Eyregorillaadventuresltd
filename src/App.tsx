@@ -43,6 +43,7 @@ const TravelPartners = lazy(() => import('./components/TravelPartners'))
 const Honeymoons = lazy(() => import('./components/Honeymoons'))
 const GorillaTrekkingGuide = lazy(() => import('./components/GorillaTrekkingGuide'))
 const BestTimeToVisitPage = lazy(() => import('./components/BestTimeToVisitPage'))
+const ContactPage = lazy(() => import('./components/ContactPage'))
 
 const HomePage = () => (
   <>
@@ -130,6 +131,11 @@ function App() {
         <Route path="/best-time-to-visit" element={
           <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" /></div>}>
             <BestTimeToVisitPage />
+          </Suspense>
+        } />
+        <Route path="/contact" element={
+          <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" /></div>}>
+            <ContactPage />
           </Suspense>
         } />
       </Routes>
