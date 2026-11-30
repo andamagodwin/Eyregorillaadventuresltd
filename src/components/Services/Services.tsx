@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { CheckmarkCircle02Icon } from '@hugeicons/core-free-icons';
+import { CheckmarkCircle02Icon, WhatsappIcon } from '@hugeicons/core-free-icons';
 import { completeTravelArrangements } from '../../data/serviceDetailsCopy';
 
 const services = [
@@ -162,6 +162,17 @@ const Services = () => {
                             <p className="text-sm font-bold text-gray-900 pt-1">
                                 Eyre Gorilla Adventures Ltd &ndash; Uncovering Hidden Gems.
                             </p>
+                            <div className="pt-3 flex flex-wrap gap-3">
+                                <a
+                                    href="https://wa.me/256750537127?text=Hello%20Eyre%20Gorilla%20Adventures%2C%20I%20would%20like%20help%20planning%20my%20East%20African%20safari%20and%20travel%20arrangements."
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1eb85a] text-white font-semibold uppercase tracking-wider text-xs md:text-sm transition-colors duration-300"
+                                >
+                                    <HugeiconsIcon icon={WhatsappIcon} size={18} />
+                                    WhatsApp Us
+                                </a>
+                            </div>
                         </div>
 
                         <div className="lg:col-span-7 grid sm:grid-cols-2 gap-3">
