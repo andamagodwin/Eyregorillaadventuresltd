@@ -2,10 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { CheckmarkCircle02Icon, InformationCircleIcon, WhatsappIcon } from '@hugeicons/core-free-icons';
-import { gorillaGuideChapters } from '../../data/gorillaGuide';
-
-const heroImage =
-    'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1795978067/eyre_gorilla/honeymoon/honeymoon-15.jpg';
+import { gorillaGuideChapters, gorillaGuideHeroImage } from '../../data/gorillaGuide';
 
 const GorillaTrekkingGuide = () => {
     useEffect(() => {
@@ -27,7 +24,7 @@ const GorillaTrekkingGuide = () => {
             {/* Hero */}
             <section className="relative bg-[#0f0f0f] pt-32 lg:pt-40 pb-16 lg:pb-24 px-6 md:px-12 lg:px-20 overflow-hidden">
                 <img
-                    src={heroImage}
+                    src={gorillaGuideHeroImage}
                     alt="Mountain gorilla trekking in East Africa rainforest"
                     className="absolute inset-0 w-full h-full object-cover opacity-40"
                 />
@@ -143,6 +140,22 @@ const GorillaTrekkingGuide = () => {
                                         {chapter.subtitle}
                                     </p>
                                 </div>
+
+                                {/* Chapter Image */}
+                                <figure className="overflow-hidden rounded-2xl border border-gray-100 bg-zinc-50">
+                                    <div className="aspect-[16/9] w-full overflow-hidden">
+                                        <img
+                                            src={chapter.image}
+                                            alt={chapter.title}
+                                            loading="lazy"
+                                            decoding="async"
+                                            className="w-full h-full object-cover object-center hover:scale-[1.02] transition-transform duration-700"
+                                        />
+                                    </div>
+                                    <figcaption className="px-4 py-2.5 text-xs text-gray-500">
+                                        {chapter.imageCaption}
+                                    </figcaption>
+                                </figure>
 
                                 {/* Intro Paragraphs */}
                                 <div className="space-y-3 text-base text-gray-600 leading-relaxed">

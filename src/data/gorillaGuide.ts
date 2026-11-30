@@ -18,6 +18,8 @@ export interface GuideChapter {
     shortTitle: string;
     title: string;
     subtitle: string;
+    image: string;
+    imageCaption: string;
     intro: string[];
     itemsHeading?: string;
     items: GuideItem[];
@@ -26,6 +28,9 @@ export interface GuideChapter {
     closing: string;
 }
 
+export const gorillaGuideHeroImage =
+    'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1796022159/eyre_gorilla/gorilla_guide/guide-04.jpg';
+
 export const gorillaGuideChapters: GuideChapter[] = [
     {
         id: 'documents-permits',
@@ -33,6 +38,8 @@ export const gorillaGuideChapters: GuideChapter[] = [
         shortTitle: 'Documents & Permits',
         title: 'Documents & Gorilla Permits',
         subtitle: 'Get Your Travel Requirements Ready',
+        image: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1796022165/eyre_gorilla/gorilla_guide/guide-07.jpg',
+        imageCaption: 'Park rangers and local guides ready at the trailhead before entering the forest.',
         intro: [
             'Before setting off for your gorilla trekking adventure, it is important to ensure that all your travel documents and permits are properly arranged. Having everything prepared in advance makes your journey smoother and allows you to focus on the experience ahead.',
         ],
@@ -80,6 +87,8 @@ export const gorillaGuideChapters: GuideChapter[] = [
         shortTitle: 'What to Wear',
         title: 'What to Wear for Gorilla Trekking',
         subtitle: 'Dress Comfortably, Trek Confidently',
+        image: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1796022152/eyre_gorilla/gorilla_guide/guide-01.jpg',
+        imageCaption: 'Long-sleeved shirts, hiking trousers, sturdy waterproof boots and walking sticks on the mountain trail.',
         intro: [
             'Choosing the right clothing can make a significant difference to your gorilla trekking experience. The forests of Uganda and Rwanda are often humid, with muddy trails, thick vegetation, uneven ground and unpredictable rainfall.',
             'We recommend wearing comfortable, practical clothing that protects you from scratches, insects and changing weather conditions while allowing you to move freely through the forest.',
@@ -133,6 +142,8 @@ export const gorillaGuideChapters: GuideChapter[] = [
         shortTitle: 'Packing List',
         title: 'Essential Packing List for Gorilla Trekking',
         subtitle: 'Pack Smart for Your Forest Adventure',
+        image: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1796022156/eyre_gorilla/gorilla_guide/guide-03.jpg',
+        imageCaption: 'Light daypacks, cameras without flash and respectful distance during a mountain gorilla encounter.',
         intro: [
             'Preparing the right essentials can make your gorilla trekking experience more comfortable and enjoyable. Trekking through the tropical rainforests of Uganda and Rwanda may involve several hours of walking through steep, muddy and densely vegetated terrain.',
             'We recommend carrying a few practical items to help you stay comfortable, hydrated and prepared throughout the adventure.',
@@ -196,6 +207,8 @@ export const gorillaGuideChapters: GuideChapter[] = [
         shortTitle: 'Fitness & Difficulty',
         title: 'Physical Fitness & Trekking Difficulty',
         subtitle: 'Prepare Your Body for the Adventure',
+        image: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1796022154/eyre_gorilla/gorilla_guide/guide-02.jpg',
+        imageCaption: 'The reward at the end of a rainforest hike: spending a quiet hour with wild mountain gorillas.',
         intro: [
             'Gorilla trekking is an exciting wildlife experience, but it can also be physically demanding. The journey takes place in mountainous rainforest environments, where trails may involve steep slopes, uneven ground, thick vegetation and muddy conditions.',
             'The duration and difficulty of each trek vary depending on the location of the gorilla family, their movements and the terrain. Some treks may take a few hours, while others can require a longer day of walking.',
@@ -252,6 +265,8 @@ export const gorillaGuideChapters: GuideChapter[] = [
         shortTitle: 'Porters & Support',
         title: 'Porters & Personal Assistance',
         subtitle: 'Extra Support for a More Comfortable Trek',
+        image: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1796022161/eyre_gorilla/gorilla_guide/guide-05.jpg',
+        imageCaption: 'Experienced local porters providing dedicated trail and stretcher support in the forest.',
         intro: [
             'Gorilla trekking is an extraordinary experience, but navigating rainforest trails can sometimes be challenging. Whether you are carrying personal belongings, tackling steep slopes or simply looking for additional support, hiring a local porter can make your journey more comfortable.',
             'Porters are members of the surrounding communities who assist visitors during their trekking experience. Their knowledge of the forest environment and experience supporting trekkers make them valuable companions along the journey.',
@@ -301,6 +316,8 @@ export const gorillaGuideChapters: GuideChapter[] = [
         shortTitle: 'Rules & Etiquette',
         title: 'Gorilla Trekking Rules & Etiquette',
         subtitle: 'Respect the Gorillas, Protect Their Home',
+        image: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1796022159/eyre_gorilla/gorilla_guide/guide-04.jpg',
+        imageCaption: 'Calm, respectful observation of a silverback mountain gorilla in its natural bamboo habitat.',
         intro: [
             'Meeting mountain gorillas in their natural habitat is a rare and unforgettable experience. However, these magnificent animals are also vulnerable, and responsible behaviour is essential to protecting their health, safety and natural environment.',
             'Before entering the forest, all visitors receive guidance from park rangers on the rules and procedures to follow during the trek and while observing the gorillas.',
@@ -371,6 +388,8 @@ export const gorillaGuideChapters: GuideChapter[] = [
         shortTitle: 'Weather & Best Time',
         title: 'Weather & Best Time for Gorilla Trekking',
         subtitle: 'Choose Your Season, Prepare for the Forest',
+        image: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1796022168/eyre_gorilla/gorilla_guide/guide-08.jpg',
+        imageCaption: 'Lush, moss-draped tropical rainforest canopy — beautiful in both dry and rainy seasons.',
         intro: [
             'Gorilla trekking is an incredible experience throughout the year in Uganda and Rwanda. However, weather conditions can influence trail conditions, visibility, accessibility and the overall trekking experience.',
             'Both countries have tropical rainforest environments, meaning rainfall can occur at any time of the year. Understanding the seasonal differences can help you choose a travel period that suits your preferences and expectations.',
@@ -444,6 +463,8 @@ export const gorillaGuideChapters: GuideChapter[] = [
         shortTitle: 'Older & Less-Mobile',
         title: 'Gorilla Trekking for Older & Less-Mobile Travellers',
         subtitle: 'The Gorilla Experience Should Be Within Reach',
+        image: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/f_auto,q_auto/v1796022163/eyre_gorilla/gorilla_guide/guide-06.jpg',
+        imageCaption: 'Sedan-chair assisted trekking allows older and less-mobile travellers to experience mountain gorillas comfortably.',
         intro: [
             'Experiencing mountain gorillas in their natural habitat is a dream for many travellers, regardless of age. However, we understand that navigating steep slopes, muddy trails and dense rainforest vegetation can present additional challenges for older visitors and those with limited mobility.',
             'The good news is that being an older traveller does not automatically mean you have to give up on your dream of gorilla trekking. With proper planning, suitable assistance and an understanding of your individual needs, there may be ways to make the experience more accessible.',
