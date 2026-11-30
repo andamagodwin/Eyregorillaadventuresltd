@@ -1,12 +1,14 @@
 import { useParams, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { getServiceById, services } from '../../data/services';
+import { serviceDetailsCopy } from '../../data/serviceDetailsCopy';
 import emailjs from '@emailjs/browser';
 
 const ServiceDetail = () => {
     const { serviceId } = useParams<{ serviceId: string }>();
     const currentService = serviceId ? getServiceById(serviceId) : undefined;
     const service = currentService;
+    const detailCopy = serviceId ? serviceDetailsCopy[serviceId] : undefined;
 
     // Scroll to top when service changes
     useEffect(() => {
@@ -152,31 +154,34 @@ const ServiceDetail = () => {
     return (
         <div className="min-h-screen bg-white">
             {/* Hero Section */}
-            <div className="relative h-[60vh] overflow-hidden">
+            <div className="relative min-h-[62vh] flex items-center justify-center overflow-hidden pt-28 pb-16">
                 <img
                     src={service.heroImage}
-                    alt={service.title}
-                    className="w-full h-full object-cover"
+                    alt={detailCopy?.displayTitle || service.title}
+                    className="absolute inset-0 w-full h-full object-cover"
                     fetchPriority="high"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/50 to-black/70"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/65 to-black/80"></div>
 
                 {/* Hero Content */}
-                <div className="absolute inset-0 flex items-center justify-center text-center px-6">
-                    <div>
-                        <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
-                            {service.title}
-                        </h1>
-                        <p className="text-xl text-gray-200 max-w-3xl mx-auto">
-                            {service.shortDescription}
-                        </p>
-                        <div className="flex flex-wrap justify-center gap-6 mt-8 text-white">
-                            <div className="flex items-center gap-2">
-                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                </svg>
-                                <span className="text-lg font-medium">{service.duration}</span>
-                            </div>
+                <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
+                    {detailCopy && (
+                        <span className="inline-flex items-center gap-2 rounded-full border border-orange-400/50 bg-orange-500/15 backdrop-blur-sm px-4 py-1.5 text-orange-300 font-bold text-xs md:text-sm uppercase tracking-wider mb-4 font-['Campuni']">
+                            {detailCopy.number}. {detailCopy.heroSubtitle}
+                        </span>
+                    )}
+                    <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 leading-tight">
+                        {detailCopy?.displayTitle || service.title}
+                    </h1>
+                    <p className="text-lg md:text-xl text-gray-200 max-w-3xl mx-auto leading-relaxed">
+                        {detailCopy?.heroSummary || service.shortDescription}
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-6 mt-8 text-white">
+                        <div className="flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 px-5 py-2">
+                            <svg className="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span className="text-base font-medium">{service.duration}</span>
                         </div>
                     </div>
                 </div>
@@ -188,11 +193,90 @@ const ServiceDetail = () => {
                     {/* Left Column - Details */}
                     <div className="lg:col-span-2 space-y-12">
                         {/* Overview */}
-                        <section>
-                            <h2 className="text-3xl font-bold text-gray-900 mb-6 font-display">Overview</h2>
-                            <p className="text-lg text-gray-700 leading-relaxed whitespace-pre-line">
-                                {service.durationDescriptions?.[selectedDuration] || service.fullDescription}
-                            </p>
+                        <section className="space-y-6">
+                            <h2 className="text-3xl font-bold text-gray-900 font-display">Overview</h2>
+
+                            {detailCopy ? (
+                                <div className="space-y-6">
+                                    <div className="space-y-4 text-lg text-gray-700 leading-relaxed">
+                                        {detailCopy.introParagraphs.map((p) => (
+                                            <p key={p.slice(0, 32)}>{p}</p>
+                                        ))}
+                                    </div>
+
+                                    {/* What Your Experience Can Include */}
+                                    <div className="rounded-2xl bg-zinc-50 border border-gray-200 p-6 md:p-8 space-y-4">
+                                        <h3 className="text-xl font-bold text-gray-900">
+                                            {detailCopy.includesHeading}
+                                        </h3>
+                                        <ul className="grid sm:grid-cols-2 gap-3 text-gray-700">
+                                            {detailCopy.includes.map((item) => (
+                                                <li key={item} className="flex items-start gap-2.5 text-sm md:text-base">
+                                                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-orange-500" />
+                                                    <span className="leading-relaxed">{item}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    {/* Destinations / Travel Styles */}
+                                    {detailCopy.places && detailCopy.places.length > 0 && (
+                                        <div className="space-y-4">
+                                            {detailCopy.placesHeading && (
+                                                <h3 className="text-xl md:text-2xl font-bold text-gray-900">
+                                                    {detailCopy.placesHeading}
+                                                </h3>
+                                            )}
+                                            <div className="grid sm:grid-cols-2 gap-4">
+                                                {detailCopy.places.map((place) => (
+                                                    <div
+                                                        key={place.name}
+                                                        className="rounded-2xl bg-white border border-gray-200 p-5 space-y-1.5"
+                                                    >
+                                                        <h4 className="font-bold text-gray-900">{place.name}</h4>
+                                                        <p className="text-sm text-gray-600 leading-relaxed">
+                                                            {place.description}
+                                                        </p>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {/* Extra Sections (e.g. What to Expect / Habituation) */}
+                                    {detailCopy.extraSections && detailCopy.extraSections.length > 0 && (
+                                        <div className="space-y-4">
+                                            {detailCopy.extraSections.map((extra) => (
+                                                <div
+                                                    key={extra.heading}
+                                                    className="rounded-2xl bg-orange-50/70 border border-orange-100 p-6 space-y-2"
+                                                >
+                                                    <h3 className="text-lg font-bold text-gray-900">{extra.heading}</h3>
+                                                    {extra.paragraphs.map((p) => (
+                                                        <p key={p.slice(0, 32)} className="text-sm md:text-base text-gray-700 leading-relaxed">
+                                                            {p}
+                                                        </p>
+                                                    ))}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+
+                                    <p className="text-base font-medium text-gray-800 border-l-4 border-orange-500 pl-4 italic">
+                                        {detailCopy.closing}
+                                    </p>
+
+                                    {service.durationDescriptions?.[selectedDuration] && (
+                                        <p className="text-base text-gray-600 leading-relaxed whitespace-pre-line pt-2">
+                                            {service.durationDescriptions[selectedDuration]}
+                                        </p>
+                                    )}
+                                </div>
+                            ) : (
+                                <p className="text-lg text-gray-700 leading-relaxed whitespace-pre-line">
+                                    {service.durationDescriptions?.[selectedDuration] || service.fullDescription}
+                                </p>
+                            )}
                         </section>
 
                         {/* Highlights if available */}
