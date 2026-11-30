@@ -1,54 +1,21 @@
-const months = [
-    { name: 'January',   rating: 'Excellent',  rainfall: 'Low',             note: 'Occasional afternoon showers' },
-    { name: 'February',  rating: 'Excellent',  rainfall: 'Low',             note: 'Driest month in some years' },
-    { name: 'March',     rating: 'Good',       rainfall: 'Moderate',        note: 'Rains begin, mostly afternoons' },
-    { name: 'April',     rating: 'Fair',       rainfall: 'High',            note: 'Heaviest rainfall month' },
-    { name: 'May',       rating: 'Good',       rainfall: 'Moderate to High', note: 'Decreasing through the month' },
-    { name: 'June',      rating: 'Excellent',  rainfall: 'Low',             note: 'Dry season begins' },
-    { name: 'July',      rating: 'Excellent',  rainfall: 'Very Low',        note: 'Driest period' },
-    { name: 'August',    rating: 'Excellent',  rainfall: 'Very Low',        note: 'Dry season continues' },
-    { name: 'September', rating: 'Excellent',  rainfall: 'Low',             note: 'Dry season ends late September' },
-    { name: 'October',   rating: 'Very Good',  rainfall: 'Moderate',        note: 'Afternoon showers return' },
-    { name: 'November',  rating: 'Very Good',  rainfall: 'Moderate',        note: 'Easing by late November' },
-    { name: 'December',  rating: 'Excellent',  rainfall: 'Low',             note: 'Dry season returns' },
-];
-
-type Rating = 'Excellent' | 'Very Good' | 'Good' | 'Fair';
-
-const ratingConfig: Record<Rating, { badge: string; dot: string }> = {
-    Excellent: {
-        badge: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
-        dot:   'bg-emerald-400',
-    },
-    'Very Good': {
-        badge: 'bg-sky-50 text-sky-700 border border-sky-200',
-        dot:   'bg-sky-400',
-    },
-    Good: {
-        badge: 'bg-amber-50 text-amber-700 border border-amber-200',
-        dot:   'bg-amber-400',
-    },
-    Fair: {
-        badge: 'bg-rose-50 text-rose-600 border border-rose-200',
-        dot:   'bg-rose-400',
-    },
-};
+import { Link } from 'react-router-dom';
+import { ugandaMonths, ratingConfig, type Rating } from '../../data/whenToVisit';
 
 const BestTimeToVisit = () => {
     return (
-        <section className="relative bg-[#f5f0e8] py-12 md:py-16 px-6 md:px-12 lg:px-20 z-10 border-t border-[#e8e0d0]">
+        <section className="relative bg-[#f5f0e8] py-14 md:py-20 px-6 md:px-12 lg:px-20 z-10 border-t border-[#e8e0d0]">
             <div className="max-w-7xl mx-auto">
 
                 {/* Header */}
-                <div className="text-center mb-14">
+                <div className="text-center mb-12 md:mb-14">
                     <span className="text-orange-500 font-bold text-sm md:text-base uppercase mb-4 inline-block font-['Campuni']">
                         Plan Your Visit
                     </span>
-                    <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-4 leading-tight">
-                        When to Go: Month-by-Month Guide
+                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-3 leading-tight">
+                        When to Visit Uganda &ndash; Month-by-Month Guide
                     </h2>
-                    <p className="text-lg text-gray-600 mt-4 max-w-2xl mx-auto leading-relaxed">
-                        Gorilla trekking runs all year round, but some months are better than others. Here's how they compare.
+                    <p className="text-base md:text-lg text-gray-600 mt-4 max-w-3xl mx-auto leading-relaxed">
+                        Uganda is a year-round travel destination, offering extraordinary experiences in every season. Click any month below to explore recommended parks, wildlife highlights and travel tips.
                     </p>
 
                     {/* Legend */}
@@ -65,18 +32,24 @@ const BestTimeToVisit = () => {
                     </div>
                 </div>
 
-                {/* Month Grid */}
+                {/* Month Grid — each card links directly to that month on /best-time-to-visit */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-                    {months.map((m) => {
-                        const cfg = ratingConfig[m.rating as Rating];
+                    {ugandaMonths.map((m) => {
+                        const cfg = ratingConfig[m.rating];
                         return (
-                            <div
-                                key={m.name}
-                                className="bg-white rounded-2xl p-5 border border-[#e8e0d0] hover:border-orange-300 hover:-translate-y-1 hover:shadow-md transition-all duration-300 flex flex-col gap-3"
+                            <Link
+                                key={m.id}
+                                to={`/best-time-to-visit#${m.id}`}
+                                className="group bg-white rounded-2xl p-5 border border-[#e8e0d0] hover:border-orange-400 hover:-translate-y-1 hover:shadow-md transition-all duration-300 flex flex-col gap-3"
                             >
-                                <h3 className="text-xl font-bold text-gray-900 font-['Campuni']">
-                                    {m.name}
-                                </h3>
+                                <div className="flex items-center justify-between gap-2">
+                                    <h3 className="text-xl font-bold text-gray-900 group-hover:text-orange-600 transition-colors font-['Campuni']">
+                                        {m.name}
+                                    </h3>
+                                    <span className="text-xs text-gray-400 group-hover:text-orange-500 transition-colors">
+                                        &rarr;
+                                    </span>
+                                </div>
                                 <span className={`self-start text-xs font-bold px-3 py-1 rounded-full ${cfg.badge}`}>
                                     {m.rating}
                                 </span>
@@ -85,16 +58,33 @@ const BestTimeToVisit = () => {
                                     {': '}
                                     {m.note}
                                 </p>
-                            </div>
+                            </Link>
                         );
                     })}
                 </div>
 
-                {/* Peak season note */}
-                <div className="mt-14 text-center">
-                    <p className="text-gray-600 text-lg">
-                        Peak season is <span className="font-semibold text-gray-900">June to September</span> and <span className="font-semibold text-gray-900">December to February</span>. Book early, as permits sell out fast.
+                {/* Peak season note + Read Full Guide CTA */}
+                <div className="mt-12 text-center space-y-6">
+                    <p className="text-gray-600 text-base md:text-lg max-w-2xl mx-auto">
+                        Peak dry seasons are <span className="font-semibold text-gray-900">June to September</span> and <span className="font-semibold text-gray-900">December to February</span>, while <span className="font-semibold text-gray-900">March to May</span> and <span className="font-semibold text-gray-900">October to November</span> bring lush greenery and prime birdwatching.
                     </p>
+                    <div>
+                        <Link
+                            to="/best-time-to-visit"
+                            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-semibold uppercase tracking-wider text-sm transition-colors duration-300"
+                        >
+                            Read Full Month-by-Month Guide
+                            <svg
+                                className="w-4 h-4"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth={2.5}
+                            >
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </Link>
+                    </div>
                 </div>
             </div>
         </section>
