@@ -63,7 +63,7 @@ const Footer = () => {
                             </div>
                         </a>
                         <p className="text-sm text-gray-400 leading-relaxed mb-3">
-                            Expert-guided safari tours across Uganda, run by a local team since 2010.
+                            Personalised, expert-guided safari tours across Uganda, Rwanda and Tanzania, run by a dedicated local team.
                         </p>
                         <p className="text-sm text-gray-400 leading-relaxed mb-6">
                             Proudly represented on{' '}

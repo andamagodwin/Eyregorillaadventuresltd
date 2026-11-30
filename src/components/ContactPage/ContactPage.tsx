@@ -704,7 +704,7 @@ const ContactPage = () => {
                                     rel="noopener noreferrer"
                                     className="text-orange-300 hover:underline font-medium"
                                 >
-                                    @eyregorillaadventuresltd
+                                    @eyre_gorilla_adventures_ltd
                                 </a>
                             </p>
                         </div>

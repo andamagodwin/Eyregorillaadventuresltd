@@ -15,7 +15,7 @@ const faqs = [
     },
     {
         question: "How close can I get to the gorillas?",
-        answer: "Visitors are allowed to get within 7 meters (21 feet) of the gorillas. This distance is strictly enforced to protect both the gorillas and visitors. The experience typically lasts one hour once the gorillas are located."
+        answer: "Visitors must maintain a minimum viewing distance of 10 metres (33 feet) from the gorillas, in line with updated Uganda Wildlife Authority guidelines. This distance is strictly enforced to protect both the gorillas and visitors. The experience typically lasts one hour once the gorillas are located."
     },
     {
         question: "Are gorilla trekking permits included in the package?",

@@ -141,7 +141,7 @@ const ServiceDetail = () => {
             "5 Days Gorilla & Bunyonyi": "5 Days Uganda Gorilla Safari & L.Bunyonyi",
             "4 Days Gorilla & Mburo": "4 Days Uganda Gorilla trekking & L.Mburo",
             "4 Days Mt Elgon Safari": "4 Days Mountain Elgon National Park",
-            "7 Days North": "7 Days Nothern Uganda Safari",
+            "7 Days North": "7 Days Northern Uganda Safari",
             "9 Days Wildlife": "9 Days Uganda Wildlife Safari",
             "10 Days Adventure": "10 Days Uganda Safari: Gorillas, Chimps & Wildlife Adventure",
             "11 Days Big Five": "11 Days Uganda Safari: Gorillas, Chimpanzees & Big Five Adventure",
