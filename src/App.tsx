@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import GreaterPurpose from './components/GreaterPurpose'
 import EstimateCTA from './components/EstimateCTA'
 import ManagingDirector from './components/ManagingDirector'
 import About from './components/About'
@@ -44,10 +45,12 @@ const Honeymoons = lazy(() => import('./components/Honeymoons'))
 const GorillaTrekkingGuide = lazy(() => import('./components/GorillaTrekkingGuide'))
 const BestTimeToVisitPage = lazy(() => import('./components/BestTimeToVisitPage'))
 const ContactPage = lazy(() => import('./components/ContactPage'))
+const OurPurposePage = lazy(() => import('./components/OurPurposePage'))
 
 const HomePage = () => (
   <>
     <Hero />
+    <GreaterPurpose />
     <EstimateCTA />
     <ManagingDirector />
     <About />
@@ -136,6 +139,11 @@ function App() {
         <Route path="/contact" element={
           <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" /></div>}>
             <ContactPage />
+          </Suspense>
+        } />
+        <Route path="/our-purpose" element={
+          <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" /></div>}>
+            <OurPurposePage />
           </Suspense>
         } />
       </Routes>
