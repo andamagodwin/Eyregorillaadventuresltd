@@ -8,12 +8,22 @@ const EstimateCTA = () => {
             <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-16">
                 <div className="flex-1">
                     <h2 className="text-2xl md:text-4xl font-bold leading-tight">
-                        More than a safari. It&rsquo;s a connection.
+                        Plan Your Uganda Safari with Confidence
                     </h2>
-                    <p className="text-lg text-zinc-300 mt-4 leading-relaxed max-w-2xl">
-                        Let us help you plan an authentic Uganda experience. From gorilla
-                        trekking to cultural encounters, every journey with us is personal.
-                    </p>
+                    <div className="mt-4 space-y-3 text-base md:text-lg text-zinc-300 leading-relaxed max-w-2xl">
+                        <p>
+                            Every great adventure begins with a plan. At Eyre Gorilla Adventures Ltd, we make it easier to discover Uganda and beyond by helping you understand the cost of your dream safari.
+                        </p>
+                        <p>
+                            Whether you&rsquo;re interested in gorilla trekking, wildlife safaris, chimpanzee tracking, cultural encounters or scenic adventures, use our safari price estimator to explore your travel options and get an idea of your expected costs.
+                        </p>
+                        <p className="font-semibold text-orange-300">
+                            Your journey, your interests, your budget &mdash; thoughtfully planned around you.
+                        </p>
+                        <p>
+                            Start estimating your safari cost today. Our team will be happy to help you turn your travel plans into an unforgettable experience.
+                        </p>
+                    </div>
                 </div>
                 <div className="shrink-0">
                     <Link
