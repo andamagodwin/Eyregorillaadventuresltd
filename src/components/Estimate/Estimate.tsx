@@ -41,12 +41,73 @@ import {
 } from '../../data/estimationEngine';
 import AdminPricingModal from './AdminPricingModal';
 
-const included = [
-    'Full-board accommodation (breakfast, lunch & supper) in your chosen tier',
-    'Private 4x4 safari vehicle & professional licensed driver-guide ($150/day/group)',
-    'Estimated safari fuel calculated for your route & itinerary distance',
-    'Selected gorilla, chimpanzee & Ziwa rhino permits (with zero double-charging)',
-    'Selected national park entrance fees calculated by park & entry days',
+const estimatorHowItWorks = [
+    {
+        step: '1',
+        title: 'Choose Your Destination',
+        detail: 'Select the country or safari destination you would like to explore.',
+    },
+    {
+        step: '2',
+        title: 'Select Your Travel Date',
+        detail: 'Enter your intended safari start date.',
+    },
+    {
+        step: '3',
+        title: 'Choose Your Visitor Category',
+        detail: 'Select the applicable visitor category.',
+    },
+    {
+        step: '4',
+        title: 'Enter Your Group Size',
+        detail: 'Indicate the number of adults and children travelling.',
+    },
+    {
+        step: '5',
+        title: 'Choose Your Safari Duration',
+        detail: 'Select how many days you would like to spend exploring.',
+    },
+    {
+        step: '6',
+        title: 'Select Your Accommodation Style',
+        detail: 'Explore budget, mid-range or luxury accommodation options.',
+    },
+    {
+        step: '7',
+        title: 'Review Your Estimate',
+        detail: 'Receive an estimated cost breakdown based on your selections.',
+    },
+];
+
+const estimateCoverage = [
+    {
+        label: 'Accommodation',
+        detail: 'Your selected accommodation category and meal arrangements.',
+    },
+    {
+        label: 'Transportation',
+        detail: 'Safari vehicle and professional driver-guide services.',
+    },
+    {
+        label: 'Fuel',
+        detail: 'An estimated fuel contribution based on the safari arrangements.',
+    },
+    {
+        label: 'Gorilla and Chimpanzee Permits',
+        detail: 'Where applicable, based on your selected activities and visitor category.',
+    },
+    {
+        label: 'National Park Entrance Fees',
+        detail: 'Applicable conservation and park entry charges.',
+    },
+    {
+        label: 'Wildlife Activities',
+        detail: 'Selected game drives, boat cruises and other safari experiences.',
+    },
+    {
+        label: 'Additional Experiences',
+        detail: 'Cultural encounters and other activities selected for your journey.',
+    },
 ];
 
 const notIncluded = [
@@ -383,6 +444,28 @@ const Estimate = () => {
                     >
                         Admin Pricing Controls
                     </button>
+                </div>
+            </section>
+
+            {/* Intro: Your Safari Budget, Made Simple */}
+            <section className="bg-[#f8f5f0] py-10 md:py-12 px-6 md:px-12 lg:px-20 border-b border-[#ece5d8]">
+                <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+                    <div className="lg:col-span-4">
+                        <span className="text-orange-600 font-bold text-xs uppercase tracking-wider font-['Campuni']">
+                            Easy Safari Planning
+                        </span>
+                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mt-2 leading-tight">
+                            Your Safari Budget, Made Simple
+                        </h2>
+                    </div>
+                    <div className="lg:col-span-8 space-y-3 text-sm md:text-base text-gray-600 leading-relaxed">
+                        <p>
+                            Planning an African safari involves more than choosing a destination. It means considering accommodation, transportation, park fees, wildlife experiences, permits and the little details that make your journey comfortable and memorable.
+                        </p>
+                        <p>
+                            At Eyre Gorilla Adventures Ltd, our Safari Price Estimator helps you get an initial understanding of what your safari could cost before making a booking. Whether you are travelling alone, as a couple, with family or in a group, you can use the estimator to explore different travel options across Uganda, Rwanda and Tanzania.
+                        </p>
+                    </div>
                 </div>
             </section>
 
@@ -1128,34 +1211,126 @@ const Estimate = () => {
                 </div>
             </section>
 
-            {/* Included / excluded */}
-            <section className="bg-zinc-50 py-12 md:py-16 px-6 md:px-12 lg:px-20 border-t border-gray-100">
-                <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
-                    <div className="rounded-2xl bg-white border border-gray-200 p-8">
-                        <h2 className="text-xl font-bold text-gray-900">What this estimate covers</h2>
-                        <ul className="mt-5 space-y-3">
-                            {included.map((item) => (
-                                <li key={item} className="flex items-start gap-3 text-gray-600 text-sm md:text-base">
-                                    <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center shrink-0 mt-0.5">
-                                        <HugeiconsIcon icon={Tick02Icon} size={14} />
+            {/* How It Works, Coverage, Understanding Your Cost & Next Steps */}
+            <section className="bg-zinc-50 py-14 md:py-20 px-6 md:px-12 lg:px-20 border-t border-gray-100">
+                <div className="max-w-7xl mx-auto space-y-14">
+                    {/* How Does the Price Estimator Work? */}
+                    <div>
+                        <div className="text-center max-w-3xl mx-auto">
+                            <span className="text-orange-500 font-bold text-xs md:text-sm uppercase tracking-wider font-['Campuni']">
+                                Step by Step
+                            </span>
+                            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mt-2">
+                                How Does the Price Estimator Work?
+                            </h2>
+                            <p className="text-gray-600 mt-3 leading-relaxed">
+                                Our estimator is designed to make the planning process easier. Simply provide a few details about your preferred journey:
+                            </p>
+                        </div>
+
+                        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            {estimatorHowItWorks.map((item) => (
+                                <div
+                                    key={item.step}
+                                    className="rounded-2xl bg-white border border-gray-200 p-5 space-y-2"
+                                >
+                                    <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-orange-500 text-white text-xs font-bold">
+                                        {item.step}
                                     </span>
-                                    {item}
-                                </li>
+                                    <h3 className="font-bold text-gray-900 text-base">{item.title}</h3>
+                                    <p className="text-sm text-gray-600 leading-relaxed">{item.detail}</p>
+                                </div>
                             ))}
-                        </ul>
+                        </div>
                     </div>
-                    <div className="rounded-2xl bg-white border border-gray-200 p-8">
-                        <h2 className="text-xl font-bold text-gray-900">Not included</h2>
-                        <ul className="mt-5 space-y-3">
-                            {notIncluded.map((item) => (
-                                <li key={item} className="flex items-start gap-3 text-gray-600 text-sm md:text-base">
-                                    <span className="w-6 h-6 rounded-full bg-zinc-100 text-zinc-500 flex items-center justify-center shrink-0 mt-0.5 font-bold">
-                                        −
-                                    </span>
-                                    {item}
-                                </li>
-                            ))}
-                        </ul>
+
+                    {/* What Does Your Safari Estimate Cover? + Understanding / Not Included */}
+                    <div className="grid lg:grid-cols-12 gap-6 items-start">
+                        <div className="lg:col-span-7 rounded-2xl bg-white border border-gray-200 p-7 md:p-8">
+                            <h2 className="text-xl md:text-2xl font-bold text-gray-900">
+                                What Does Your Safari Estimate Cover?
+                            </h2>
+                            <p className="text-sm md:text-base text-gray-600 mt-2">
+                                Depending on your selected destination and safari preferences, your estimate may include:
+                            </p>
+                            <ul className="mt-5 space-y-3">
+                                {estimateCoverage.map((item) => (
+                                    <li key={item.label} className="flex items-start gap-3 text-gray-600 text-sm md:text-base">
+                                        <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center shrink-0 mt-0.5">
+                                            <HugeiconsIcon icon={Tick02Icon} size={14} />
+                                        </span>
+                                        <span>
+                                            <span className="font-semibold text-gray-900">{item.label}:</span>{' '}
+                                            {item.detail}
+                                        </span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div className="lg:col-span-5 space-y-6">
+                            <div className="rounded-2xl bg-white border border-gray-200 p-7">
+                                <h2 className="text-xl font-bold text-gray-900">Understanding Your Estimated Cost</h2>
+                                <p className="text-sm md:text-base text-gray-600 mt-3 leading-relaxed">
+                                    The amount displayed is an initial planning estimate based on the information you provide. It helps you understand the potential cost of your safari and compare different travel styles.
+                                </p>
+                                <p className="text-sm md:text-base text-gray-600 mt-3 leading-relaxed">
+                                    Your final safari quotation may vary depending on accommodation availability, permit availability, travel dates, group arrangements and the activities you choose.
+                                </p>
+                            </div>
+
+                            <div className="rounded-2xl bg-white border border-gray-200 p-7">
+                                <h2 className="text-xl font-bold text-gray-900">Not included</h2>
+                                <ul className="mt-4 space-y-2.5">
+                                    {notIncluded.map((item) => (
+                                        <li key={item} className="flex items-start gap-3 text-gray-600 text-sm">
+                                            <span className="w-5 h-5 rounded-full bg-zinc-100 text-zinc-500 flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                                                −
+                                            </span>
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* What Happens After Your Estimate? & Why Plan with Eyre */}
+                    <div className="grid md:grid-cols-2 gap-6">
+                        <div className="rounded-3xl bg-white border border-gray-200 p-7 md:p-9 space-y-4">
+                            <span className="text-orange-500 font-bold text-xs uppercase tracking-wider font-['Campuni']">
+                                Next Steps
+                            </span>
+                            <h2 className="text-2xl font-bold text-gray-900">
+                                What Happens After Your Estimate?
+                            </h2>
+                            <p className="text-gray-600 leading-relaxed">
+                                Your safari planning does not end with the calculator. Once you have generated your estimate, you can share it with our team through WhatsApp or email. We will review your preferences, help clarify the costs and work with you to develop a more detailed safari itinerary and quotation.
+                            </p>
+                            <p className="text-gray-600 leading-relaxed">
+                                We also understand that every traveller has different interests and budgets. If you have special requests, are travelling with children or would like to combine multiple African destinations, our team can help tailor the arrangements.
+                            </p>
+                        </div>
+
+                        <div className="rounded-3xl bg-[#0f0f0f] text-white p-7 md:p-9 space-y-4 flex flex-col justify-between">
+                            <div className="space-y-4">
+                                <span className="text-orange-400 font-bold text-xs uppercase tracking-wider font-['Campuni']">
+                                    Why Plan with Eyre Gorilla Adventures?
+                                </span>
+                                <h2 className="text-2xl font-bold text-white">
+                                    Meaningful, Well-Organised &amp; Personal
+                                </h2>
+                                <p className="text-zinc-300 leading-relaxed">
+                                    At Eyre Gorilla Adventures Ltd, we believe every journey should be meaningful, well organised and personal. We work with trusted accommodation providers, experienced licensed tour guides and reliable transport partners to create memorable safari experiences.
+                                </p>
+                                <p className="text-zinc-300 leading-relaxed">
+                                    From the first inquiry to the end of your adventure, we aim to make your African journey comfortable, enjoyable and unforgettable.
+                                </p>
+                            </div>
+                            <p className="text-orange-300 font-bold text-base pt-2">
+                                Your adventure starts with a plan. Let us help you bring it to life.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </section>
