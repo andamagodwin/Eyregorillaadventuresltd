@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { UserGroupIcon, GlobalIcon, HandHeartIcon } from '@hugeicons/core-free-icons';
+import { UserGroupIcon, GlobalIcon, HandHeartIcon, WhatsappIcon } from '@hugeicons/core-free-icons';
 
 const pillars = [
     {
@@ -66,7 +66,7 @@ const GreaterPurpose = () => {
                     <p className="text-sm md:text-base font-bold uppercase tracking-[0.2em] text-orange-600">
                         Discover. Connect. Make a Difference.
                     </p>
-                    <div className="pt-3">
+                    <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
                         <Link
                             to="/our-purpose"
                             className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-semibold uppercase tracking-wider text-sm transition-colors duration-300 shadow-sm"
@@ -82,6 +82,15 @@ const GreaterPurpose = () => {
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                             </svg>
                         </Link>
+                        <a
+                            href="https://wa.me/256750537127?text=Hello%20Eyre%20Gorilla%20Adventures%2C%20I%20would%20like%20to%20connect%20about%20safaris%2C%20partnerships%2C%20or%20the%20Eyre%20Children%20Foundation."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#25D366] hover:bg-[#1eb85a] text-white font-semibold uppercase tracking-wider text-sm transition-colors duration-300 shadow-sm"
+                        >
+                            <HugeiconsIcon icon={WhatsappIcon} size={18} />
+                            Chat on WhatsApp
+                        </a>
                     </div>
                 </div>
             </div>
