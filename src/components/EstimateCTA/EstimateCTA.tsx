@@ -8,14 +8,17 @@ const EstimateCTA = () => {
             <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-16">
                 <div className="flex-1">
                     <h2 className="text-2xl md:text-4xl font-bold leading-tight">
-                        Plan Your Uganda Safari with Confidence
+                        Plan Your African Safari with Confidence
                     </h2>
                     <div className="mt-4 space-y-3 text-base md:text-lg text-zinc-300 leading-relaxed max-w-2xl">
                         <p>
-                            Every great adventure begins with a plan. At Eyre Gorilla Adventures Ltd, we make it easier to discover Uganda and beyond by helping you understand the cost of your dream safari.
+                            Every great adventure begins with a plan. At Eyre Gorilla Adventures Ltd, we make it easier to explore Africa by helping you understand the cost of your dream safari.
                         </p>
                         <p>
-                            Whether you&rsquo;re interested in gorilla trekking, wildlife safaris, chimpanzee tracking, cultural encounters or scenic adventures, use our safari price estimator to explore your travel options and get an idea of your expected costs.
+                            From the breathtaking gorilla forests of Uganda and Rwanda to the magnificent wildlife landscapes of Tanzania, we bring you closer to unforgettable African experiences.
+                        </p>
+                        <p>
+                            Whether you&rsquo;re interested in gorilla trekking, wildlife safaris, chimpanzee tracking, cultural encounters, scenic adventures or exploring multiple destinations, use our safari price estimator to explore your travel options and get an idea of your expected costs.
                         </p>
                         <p className="font-semibold text-orange-300">
                             Your journey, your interests, your budget &mdash; thoughtfully planned around you.
