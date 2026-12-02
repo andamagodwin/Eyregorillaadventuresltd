@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import emailjs from '@emailjs/browser';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
     Calculator01Icon,
@@ -182,6 +183,11 @@ const Estimate = () => {
 
     // Core Trip Inputs
     const [clientName, setClientName] = useState('');
+    const [clientEmail, setClientEmail] = useState('');
+    const [clientPhone, setClientPhone] = useState('');
+    const [specialRequests, setSpecialRequests] = useState('');
+    const [isBookingSubmitting, setIsBookingSubmitting] = useState(false);
+    const [bookingStatus, setBookingStatus] = useState<'idle' | 'success' | 'error'>('idle');
     const [destination, setDestination] = useState<DestinationId>('uganda');
     const [visitorCategory, setVisitorCategory] = useState<VisitorCategoryId>('fnr');
     const [travelDate, setTravelDate] = useState<string>(() => getDefaultTravelDate());
@@ -419,6 +425,45 @@ const Estimate = () => {
     const emailLink = `mailto:${estimatorContact.email}?subject=${encodeURIComponent(
         `Safari Quote Request – ${destinationObj.name} (${days} Days)`
     )}&body=${encodeURIComponent(quoteMessage)}`;
+
+    const handleBookingSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setIsBookingSubmitting(true);
+        setBookingStatus('idle');
+
+        const fullMessage = [
+            quoteMessage,
+            '',
+            '--- SPECIAL REQUESTS / NOTES ---',
+            specialRequests.trim() || 'None provided',
+        ].join('\n');
+
+        try {
+            await emailjs.send(
+                import.meta.env.VITE_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID',
+                import.meta.env.VITE_EMAILJS_BOOKING_TEMPLATE_ID || 'template_xmbf09r',
+                {
+                    from_name: clientName.trim() || 'Safari Estimator Guest',
+                    from_email: clientEmail.trim(),
+                    phone: clientPhone.trim(),
+                    tour_interest: `${destinationObj.name} Safari Estimate (${days} Days, ${activeTier.name})`,
+                    travelers: `${result.totalTravelers} (${adults} adults, ${children.length} children)`,
+                    preferred_date: travelDate || 'Flexible',
+                    message: fullMessage,
+                    to_email: estimatorContact.email,
+                },
+                import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY'
+            );
+
+            setBookingStatus('success');
+            setSpecialRequests('');
+        } catch (error) {
+            void error;
+            setBookingStatus('error');
+        } finally {
+            setIsBookingSubmitting(false);
+        }
+    };
 
     return (
         <main className="bg-white">
@@ -1204,7 +1249,7 @@ const Estimate = () => {
                                 className="flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] hover:bg-[#1eb85a] text-white font-semibold uppercase tracking-wider text-sm px-6 py-4 shadow-sm transition-colors duration-300"
                             >
                                 <HugeiconsIcon icon={WhatsappIcon} size={20} />
-                                Chat on WhatsApp (+256 750 537 127)
+                                Chat on WhatsApp
                             </a>
                         </div>
                     </div>
@@ -1291,6 +1336,158 @@ const Estimate = () => {
                                         </li>
                                     ))}
                                 </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Booking & Exact Quote Request Form */}
+                    <div
+                        id="estimate-booking-form"
+                        className="rounded-3xl bg-white border border-gray-200 p-7 md:p-10 shadow-sm"
+                    >
+                        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                            <div className="lg:col-span-5 space-y-4">
+                                <span className="text-orange-500 font-bold text-xs uppercase tracking-wider font-['Campuni']">
+                                    Book Your Safari
+                                </span>
+                                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 leading-tight">
+                                    Request an Exact Quotation &amp; Start Booking
+                                </h2>
+                                <p className="text-sm md:text-base text-gray-600 leading-relaxed">
+                                    Submit your details below and we will automatically include your full estimate breakdown above ({destinationObj.name}, {days} days, {result.totalTravelers}{' '}
+                                    {result.totalTravelers === 1 ? 'traveller' : 'travellers'}, {activeTier.name} — {formatUSD(result.grandTotalUsd)}).
+                                </p>
+                                <div className="rounded-2xl bg-[#f8f5f0] border border-[#eae2d4] p-5 space-y-2 text-sm">
+                                    <div className="flex justify-between">
+                                        <span className="text-gray-600">Destination</span>
+                                        <span className="font-bold text-gray-900">{destinationObj.name}</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                        <span className="text-gray-600">Group</span>
+                                        <span className="font-bold text-gray-900">
+                                            {adults} {adults === 1 ? 'adult' : 'adults'}
+                                            {children.length > 0 ? `, ${children.length} ${children.length === 1 ? 'child' : 'children'}` : ''}
+                                        </span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                        <span className="text-gray-600">Duration</span>
+                                        <span className="font-bold text-gray-900">
+                                            {days} days ({result.nights} nights)
+                                        </span>
+                                    </div>
+                                    <div className="flex justify-between border-t border-[#e0d7c7] pt-2 mt-2">
+                                        <span className="font-semibold text-gray-900">Estimated Total</span>
+                                        <span className="font-bold text-orange-600 tabular-nums">
+                                            {formatUSD(result.grandTotalUsd)} ({formatUSD(result.perPersonUsd)} pp)
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="lg:col-span-7">
+                                {bookingStatus === 'success' && (
+                                    <div className="mb-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-5 flex items-start gap-3">
+                                        <span className="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                            <HugeiconsIcon icon={Tick02Icon} size={14} />
+                                        </span>
+                                        <div>
+                                            <p className="font-bold text-emerald-900">Booking request submitted!</p>
+                                            <p className="text-sm text-emerald-800 mt-1">
+                                                Thank you! Your safari estimate and booking details have been sent to Team Eyre. We will reply within 24 hours with a confirmed itinerary and exact quotation.
+                                            </p>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {bookingStatus === 'error' && (
+                                    <div className="mb-6 rounded-2xl bg-red-50 border border-red-200 p-5 text-sm text-red-800">
+                                        Could not submit right now. Please use the{' '}
+                                        <span className="font-semibold">Send Quote via WhatsApp</span> button above or email{' '}
+                                        <span className="font-semibold">{estimatorContact.email}</span>.
+                                    </div>
+                                )}
+
+                                <form onSubmit={handleBookingSubmit} className="space-y-4">
+                                    <div className="grid sm:grid-cols-2 gap-4">
+                                        <label className="block text-sm font-semibold text-gray-900">
+                                            Full Name <span className="text-orange-500">*</span>
+                                            <input
+                                                type="text"
+                                                required
+                                                value={clientName}
+                                                onChange={(e) => setClientName(e.target.value)}
+                                                placeholder="Your full name"
+                                                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                                            />
+                                        </label>
+                                        <label className="block text-sm font-semibold text-gray-900">
+                                            Email Address <span className="text-orange-500">*</span>
+                                            <input
+                                                type="email"
+                                                required
+                                                value={clientEmail}
+                                                onChange={(e) => setClientEmail(e.target.value)}
+                                                placeholder="you@example.com"
+                                                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                                            />
+                                        </label>
+                                    </div>
+
+                                    <div className="grid sm:grid-cols-2 gap-4">
+                                        <label className="block text-sm font-semibold text-gray-900">
+                                            WhatsApp / Phone Number <span className="text-orange-500">*</span>
+                                            <input
+                                                type="tel"
+                                                required
+                                                value={clientPhone}
+                                                onChange={(e) => setClientPhone(e.target.value)}
+                                                placeholder="Include country code"
+                                                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                                            />
+                                        </label>
+                                        <label className="block text-sm font-semibold text-gray-900">
+                                            Preferred Travel Date
+                                            <input
+                                                type="date"
+                                                value={travelDate}
+                                                onChange={(e) => setTravelDate(e.target.value)}
+                                                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                                            />
+                                        </label>
+                                    </div>
+
+                                    <label className="block text-sm font-semibold text-gray-900">
+                                        Special Requests or Questions
+                                        <textarea
+                                            rows={4}
+                                            value={specialRequests}
+                                            onChange={(e) => setSpecialRequests(e.target.value)}
+                                            placeholder="Dietary needs, lodge preferences, multi-country requests, or questions about permits..."
+                                            className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                                        />
+                                    </label>
+
+                                    <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                                        <button
+                                            type="submit"
+                                            disabled={isBookingSubmitting}
+                                            className="flex-1 px-8 py-4 rounded-full bg-orange-500 hover:bg-orange-600 disabled:opacity-60 text-white font-semibold uppercase tracking-wider text-sm transition-colors duration-300"
+                                        >
+                                            {isBookingSubmitting
+                                                ? 'Submitting Booking Request...'
+                                                : 'Submit Booking Request'}
+                                        </button>
+                                        <a
+                                            href={whatsappLink}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-[#25D366] hover:bg-[#1eb85a] text-white font-semibold uppercase tracking-wider text-sm transition-colors duration-300"
+                                        >
+                                            <HugeiconsIcon icon={WhatsappIcon} size={18} />
+                                            WhatsApp Quote
+                                        </a>
+                                    </div>
+                                </form>
                             </div>
                         </div>
                     </div>
