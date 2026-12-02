@@ -4,7 +4,7 @@ const languages = [
     { name: 'French', sub: 'Français', icon: '🇫🇷' },
     { name: 'Spanish', sub: 'Español', icon: '🇪🇸' },
     { name: 'German', sub: 'Deutsch', icon: '🇩🇪' },
-    { name: 'Kishwahili', sub: 'Swahili', icon: '🌍' }
+    { name: 'Kiswahili', sub: 'Swahili', icon: '🌍' }
 ];
 
 const Languages = () => {
