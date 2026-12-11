@@ -27,7 +27,7 @@ const GreaterPurpose = () => {
     return (
         <section
             id="greater-purpose"
-            className="relative bg-[#f8f5f0] py-16 md:py-24 px-6 md:px-12 lg:px-20 z-10 border-b border-[#ece5d8]"
+            className="relative bg-[#f8f5f0] pt-14 md:pt-20 pb-16 md:pb-24 px-6 md:px-12 lg:px-20 z-10 border-b border-[#ece5d8]"
         >
             <div className="max-w-7xl mx-auto">
                 <div className="max-w-3xl mx-auto text-center">

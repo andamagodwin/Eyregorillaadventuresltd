@@ -176,8 +176,13 @@ const SafariSearchBar = ({ floating = false, initialFilters, onSearch }: SafariS
 
     if (floating) {
         return (
-            <div className="relative z-20 bg-[#f8f5f0] px-4 sm:px-6 md:px-12 lg:px-20">
-                <div className="max-w-7xl mx-auto -mt-12 md:-mt-14 pb-2">{formContent}</div>
+            <div
+                className="relative z-30 -mt-[52px] px-4 sm:px-6 md:px-12 lg:px-20"
+                style={{
+                    background: 'linear-gradient(to bottom, transparent 52px, #f8f5f0 52px)',
+                }}
+            >
+                <div className="max-w-7xl mx-auto">{formContent}</div>
             </div>
         );
     }
