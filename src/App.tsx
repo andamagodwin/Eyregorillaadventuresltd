@@ -51,6 +51,7 @@ const HomePage = () => (
   <>
     <Hero />
     <GreaterPurpose />
+    <Services />
     <EstimateCTA />
     <ManagingDirector />
     <About />
@@ -66,7 +67,6 @@ const HomePage = () => (
     <Languages />
     <BestTimeToVisit />
     <FAQ />
-    <Services />
     <BigFive />
     <UglyFive />
     <PrivateTours />
