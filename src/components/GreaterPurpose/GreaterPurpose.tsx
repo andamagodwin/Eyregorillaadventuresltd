@@ -8,18 +8,21 @@ const pillars = [
         title: 'Who We Help',
         description:
             'We create meaningful travel experiences for individuals, families, photographers, adventure seekers and travellers from around the world.',
+        image: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/v1795978040/eyre_gorilla/honeymoon/honeymoon-03.jpg',
     },
     {
         icon: GlobalIcon,
         title: 'Who We Work With',
         description:
             'We believe in strong partnerships with international travel agencies, independent travel professionals, local tourism businesses and development partners.',
+        image: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/v1795978045/eyre_gorilla/honeymoon/honeymoon-05.jpg',
     },
     {
         icon: HandHeartIcon,
         title: 'What We Stand For',
         description:
             'Through Eyre Children Foundation, responsible tourism and community involvement, we aspire to make a difference beyond the destinations we explore.',
+        image: 'https://res.cloudinary.com/ddfpgrpdj/image/upload/v1793470179/WhatsApp_Image_2026-10-29_at_20.08.15_3_tugx7o.jpg',
     },
 ];
 
@@ -46,15 +49,29 @@ const GreaterPurpose = () => {
                     {pillars.map((pillar) => (
                         <div
                             key={pillar.title}
-                            className="rounded-3xl bg-white border border-[#eae2d4] p-7 md:p-8 shadow-sm space-y-4 hover:border-orange-300 transition-colors"
+                            className="group relative overflow-hidden rounded-3xl min-h-[340px] md:min-h-[380px] flex flex-col justify-end p-7 md:p-8 shadow-md hover:shadow-xl transition-shadow duration-300 border border-black/10"
                         >
-                            <span className="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center">
-                                <HugeiconsIcon icon={pillar.icon} size={24} strokeWidth={1.6} />
-                            </span>
-                            <h3 className="text-xl font-bold text-gray-900">{pillar.title}</h3>
-                            <p className="text-sm md:text-base text-gray-600 leading-relaxed">
-                                {pillar.description}
-                            </p>
+                            <img
+                                src={pillar.image}
+                                alt={pillar.title}
+                                loading="lazy"
+                                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            />
+                            <div
+                                className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/20"
+                                aria-hidden="true"
+                            />
+                            <div className="relative z-10 space-y-3.5">
+                                <span className="w-12 h-12 rounded-2xl bg-orange-500/90 backdrop-blur-sm text-white flex items-center justify-center shadow-sm">
+                                    <HugeiconsIcon icon={pillar.icon} size={24} strokeWidth={1.6} />
+                                </span>
+                                <h3 className="text-xl md:text-2xl font-bold text-white drop-shadow-sm">
+                                    {pillar.title}
+                                </h3>
+                                <p className="text-sm md:text-base text-white/90 leading-relaxed">
+                                    {pillar.description}
+                                </p>
+                            </div>
                         </div>
                     ))}
                 </div>
