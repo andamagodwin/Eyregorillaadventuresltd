@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import SafariSearchBar from './components/SafariSearchBar'
 import GreaterPurpose from './components/GreaterPurpose'
 import EstimateCTA from './components/EstimateCTA'
 import ManagingDirector from './components/ManagingDirector'
@@ -46,10 +47,12 @@ const GorillaTrekkingGuide = lazy(() => import('./components/GorillaTrekkingGuid
 const BestTimeToVisitPage = lazy(() => import('./components/BestTimeToVisitPage'))
 const ContactPage = lazy(() => import('./components/ContactPage'))
 const OurPurposePage = lazy(() => import('./components/OurPurposePage'))
+const SafariSearchPage = lazy(() => import('./components/SafariSearchPage'))
 
 const HomePage = () => (
   <>
     <Hero />
+    <SafariSearchBar floating />
     <GreaterPurpose />
     <Services />
     <EstimateCTA />
@@ -144,6 +147,11 @@ function App() {
         <Route path="/our-purpose" element={
           <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" /></div>}>
             <OurPurposePage />
+          </Suspense>
+        } />
+        <Route path="/safaris" element={
+          <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" /></div>}>
+            <SafariSearchPage />
           </Suspense>
         } />
       </Routes>
